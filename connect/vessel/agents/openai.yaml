@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vessel"
+  short_description: "Plan and verify Blood changes and ports"
+  default_prompt: "Use $vessel to port this CLI to Blood and compare it with the original."

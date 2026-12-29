@@ -1,0 +1,14 @@
+test_bad_input_fails (__main__.PackTests.test_bad_input_fails) ... ok
+test_every_workflow_has_entry_and_all_agents_are_reachable (__main__.PackTests.test_every_workflow_has_entry_and_all_agents_are_reachable) ... ok
+test_handoff_matches_stage (__main__.PackTests.test_handoff_matches_stage) ... ok
+test_local_links (__main__.PackTests.test_local_links) ... ok
+test_measurement_brackets_implementation (__main__.PackTests.test_measurement_brackets_implementation) ... ok
+test_profiles_have_unique_names_and_descriptions (__main__.PackTests.test_profiles_have_unique_names_and_descriptions) ... ok
+test_review_and_evaluation_never_request_edits (__main__.PackTests.test_review_and_evaluation_never_request_edits) ... ok
+test_scenarios_reach_required_specialist (__main__.PackTests.test_scenarios_reach_required_specialist) ... ok
+test_unknown_selection (__main__.PackTests.test_unknown_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.399s
+
+OK

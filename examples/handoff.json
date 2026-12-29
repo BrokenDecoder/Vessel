@@ -1,0 +1,12 @@
+{
+  "workflow": "port",
+  "target": "windows",
+  "stage": 5,
+  "role": "parity-judge",
+  "status": "blocked",
+  "evidence": [
+    "reference/input.txt"
+  ],
+  "finding": "The source CLI preserves a bare carriage return. The candidate removes it.",
+  "next": "Reduce the mismatch and return to the porter."
+}

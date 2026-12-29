@@ -1,0 +1,56 @@
+{
+  "baseline": "843cd65a49bcc424b443b12eff3bbdbf6497f22cec4549cd71fe6c5668b16ed9",
+  "killed": 5,
+  "results": [
+    {
+      "defect": "skip-binary",
+      "input_hex": "2d092d0962696e00",
+      "wrong_output": {
+        "files": 1,
+        "binaries": 0,
+        "added": 0,
+        "deleted": 0
+      }
+    },
+    {
+      "defect": "paired-twice",
+      "input_hex": "300930090061006200",
+      "wrong_output": {
+        "files": 2,
+        "binaries": 0,
+        "added": 0,
+        "deleted": 0
+      }
+    },
+    {
+      "defect": "wrong-deletion",
+      "input_hex": "310939096b00",
+      "wrong_output": {
+        "files": 1,
+        "binaries": 0,
+        "added": 1,
+        "deleted": 1
+      }
+    },
+    {
+      "defect": "leading-zero",
+      "input_hex": "30310930097000",
+      "wrong_output": {
+        "files": 1,
+        "binaries": 0,
+        "added": 1,
+        "deleted": 0
+      }
+    },
+    {
+      "defect": "wrap-total",
+      "input_hex": "31383434363734343037333730393535313631350930096100310931096200",
+      "wrong_output": {
+        "files": 2,
+        "binaries": 0,
+        "added": 0,
+        "deleted": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+namespace numstat
+
+test "empty diff has zero totals" {
+    let totals = summarize(b"")?
+    assert totals.files == 0 && totals.binaries == 0
+    assert totals.added == 0 && totals.deleted == 0
+}
+
+test "binary paths and paired paths count once" {
+    let totals = summarize(b"2\t3\ta\tb\n\0-\t-\tx\0")?
+    assert totals.files == 2 && totals.binaries == 1
+    assert totals.added == 2 && totals.deleted == 3
+    let renamed = summarize(b"1\t0\t\0old\0new\0")?
+    assert renamed.files == 1 && renamed.added == 1
+}
+
+test "reject partial and inconsistent records" {
+    assert (summarize(b"1\t2\tbad") ?? Totals { files: 99 }).files == 99
+    assert (summarize(b"-\t2\tx\0") ?? Totals { files: 99 }).files == 99
+    assert (summarize(b"1\t2\t\0old\0") ?? Totals { files: 99 }).files == 99
+}
+
+test "largest valid sum fits exactly" {
+    let totals = summarize(b"18446744073709551614\t2\ta\01\t1\tb\0")?
+    assert totals.added == std.u64.MAX && totals.deleted == 3
+}

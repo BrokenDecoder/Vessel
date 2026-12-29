@@ -1,0 +1,33 @@
+namespace vessel
+
+/// Ordered roles, with separate before and after measurements for optimization.
+pub fn stages(name: str, target: str) -> Vec<str> {
+    if target != "windows" && target != "linux" && target != "macos" { return [] }
+    if name == "write" { return ["planner","tdd-guide","implementer","ownership-reviewer","reviewer"] }
+    if name == "port" {
+        if target == "windows" { return ["spec-miner","architect","porter","windows-porter","parity-judge","reviewer"] }
+        return ["spec-miner","architect","porter","parity-judge","reviewer"] }
+    if name == "review" { return ["ownership-reviewer","effects-reviewer","reviewer"] }
+    if name == "repair" { return ["build-resolver","tdd-guide","implementer","reviewer"] }
+    if name == "native" { return ["architect","ffi-reviewer","porter","parity-judge","reviewer"] }
+    if name == "optimize" { return ["parity-judge","performance-analyst","implementer","parity-judge","performance-analyst"] }
+    if name == "release" { return ["reviewer","docs-editor","release-checker"] }
+    if name == "evaluate" { return ["planner","agent-evaluator"] }
+    []
+}
+
+@derive(std.Json)
+priv struct Stage {
+    priv role: str
+    priv file: str
+    priv changes_source: bool
+}
+
+priv fn plan(name: str, target: str) -> Vec<Stage> {
+    let result: Vec<Stage> = []
+    for role in stages(name, target) {
+        let edits = role == "implementer" || role == "porter" || role == "docs-editor" || role == "windows-porter"
+        result.push(Stage { role: role.clone(), file: "agents/$role.md", changes_source: edits })
+    }
+    result
+}

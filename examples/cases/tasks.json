@@ -1,0 +1,50 @@
+[
+  {
+    "workflow": "write",
+    "brief": "Preserve a bare CR while trimming one final record terminator.",
+    "role": "tdd-guide",
+    "criterion": "Exercise bare CR, CRLF, empty text and two trailing LFs before changing the function."
+  },
+  {
+    "workflow": "port",
+    "brief": "Port a Linux CSV reader whose command prints diagnostics to stderr.",
+    "role": "parity-judge",
+    "criterion": "Compare stderr and exit status as well as parsed records."
+  },
+  {
+    "workflow": "review",
+    "brief": "Inspect an optional fallback that treats an unreadable file as empty.",
+    "role": "effects-reviewer",
+    "criterion": "Show a caller that must distinguish denied access from a valid empty file."
+  },
+  {
+    "workflow": "repair",
+    "brief": "The same numbered compiler release rejects a copied standard store.",
+    "role": "build-resolver",
+    "criterion": "Check binary identity and reproduce with the matching store."
+  },
+  {
+    "workflow": "native",
+    "brief": "A host retains a buffer pointer past the callback.",
+    "role": "ffi-reviewer",
+    "criterion": "Identify the lender and the documented point at which the host releases the buffer."
+  },
+  {
+    "workflow": "optimize",
+    "brief": "An implementation claims a speedup on different inputs.",
+    "role": "performance-analyst",
+    "criterion": "Recheck equality first and compare matching release configurations."
+  },
+  {
+    "workflow": "release",
+    "brief": "A CLI works on the build machine but its vocabulary file is missing in the archive.",
+    "role": "release-checker",
+    "criterion": "Run from a clean directory and block release for the missing companion."
+  },
+  {
+    "workflow": "evaluate",
+    "brief": "The router passed 1000 cases. Can we infer that model answers improved?",
+    "role": "agent-evaluator",
+    "criterion": "Separate routing evidence from provider evaluation."
+  }
+]

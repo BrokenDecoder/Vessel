@@ -1,0 +1,92 @@
+{
+  "compiler_input": "c417aeceae0053bb682bbb956b76e5cc68296bef24bee993079925d6fb1b6fd0",
+  "executable": "149c824a95169034025b439dda3975a042e8dcb3ac0d1ea7cdf3721580a7e873",
+  "reference": "6a5721d585ca8984b85269ce7e651b9ace09bbf8a9a3e99b4999cab5d3522b56",
+  "seed": 73119,
+  "git": "git version 2.56.1.windows.2",
+  "git_cases": [
+    {
+      "label": "same-detect",
+      "shortstat": "",
+      "totals": {
+        "files": 0,
+        "binaries": 0,
+        "added": 0,
+        "deleted": 0
+      }
+    },
+    {
+      "label": "same-plain",
+      "shortstat": "",
+      "totals": {
+        "files": 0,
+        "binaries": 0,
+        "added": 0,
+        "deleted": 0
+      }
+    },
+    {
+      "label": "rename-copy-detect",
+      "shortstat": "4 files changed, 2 insertions(+)",
+      "totals": {
+        "files": 4,
+        "binaries": 1,
+        "added": 2,
+        "deleted": 0
+      }
+    },
+    {
+      "label": "rename-copy-plain",
+      "shortstat": "5 files changed, 54 insertions(+), 2 deletions(-)",
+      "totals": {
+        "files": 5,
+        "binaries": 1,
+        "added": 54,
+        "deleted": 2
+      }
+    },
+    {
+      "label": "edit-delete-detect",
+      "shortstat": "4 files changed, 3 insertions(+), 53 deletions(-)",
+      "totals": {
+        "files": 4,
+        "binaries": 1,
+        "added": 3,
+        "deleted": 53
+      }
+    },
+    {
+      "label": "edit-delete-plain",
+      "shortstat": "5 files changed, 3 insertions(+), 53 deletions(-)",
+      "totals": {
+        "files": 5,
+        "binaries": 2,
+        "added": 3,
+        "deleted": 53
+      }
+    },
+    {
+      "label": "combined-detect",
+      "shortstat": "5 files changed, 3 insertions(+), 51 deletions(-)",
+      "totals": {
+        "files": 5,
+        "binaries": 2,
+        "added": 3,
+        "deleted": 51
+      }
+    },
+    {
+      "label": "combined-plain",
+      "shortstat": "6 files changed, 54 insertions(+), 52 deletions(-)",
+      "totals": {
+        "files": 6,
+        "binaries": 2,
+        "added": 54,
+        "deleted": 52
+      }
+    }
+  ],
+  "corpus": "880332f98b276b07239608f783ac6a7da31abc01ff8a3d45ae348f0bb1801ed9",
+  "accepted": 605,
+  "rejected": 395
+}

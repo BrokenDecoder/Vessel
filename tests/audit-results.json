@@ -1,0 +1,12 @@
+{
+  "sha256": "a4f8be9e20e04c3e6c98fe0965f2f104b778149c00a034de7731ce880053f8ce",
+  "routes": 24,
+  "passed": 1431,
+  "expected_verdicts": {
+    "incomplete": 73,
+    "invalid": 1140,
+    "failed": 97,
+    "blocked": 97,
+    "complete": 24
+  }
+}

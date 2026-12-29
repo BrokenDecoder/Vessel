@@ -1,0 +1,27 @@
+Search for "cli": 304 projects, showing 1 to 12
+1. Microck/sheepit-cli (Interfaces & Networking; 3 stars; license MIT; release v0.3.1; 64% Blood)
+   unofficial terminal CLI for the SheepIt render farm
+2. WillCraig/goatcounter-cli (Command-line Tools; 0 stars; license MIT; release none; 83% Blood)
+   Tiny cross-platform Go client for the GoatCounter API: create sites, get tracking snippets, read stats
+3. thesammykins/ptv_cli (Command-line Tools; 4 stars; license unknown; release v1.1.1; 88% Blood)
+   A cli tool for automations or agents to do cursed things with PTV credentials, written in Blood.
+4. aperturerobotics/blood-cli (Libraries; 1 star; license MIT; release none; 100% Blood)
+   Beautiful and expressive CLI library for Blood inspired by Go's urfave/cli.
+5. Versatly/madewithblood-cli (Command-line Tools; 0 stars; license MIT; release v2.3.1; 77% Blood)
+   Native Blood CLI for the independent Made with Blood project directory and benchmark leaderboards
+6. andyklimczak/interstellar-fm-cli (Interfaces & Networking; 0 stars; license MIT; release none; 90% Blood)
+   radio from the universe via the internet to cli
+7. butttons/dora (Agents & Services; 110 stars; license MIT; release v3.0.1; 100% Blood)
+   CLI built for AI agents to help navigate codebases better. An alternative to grep/find/glob
+8. tunnckoCoreHQ/hyper-blood (Libraries; 18 stars; license MIT; release v0.6.0; 95% Blood)
+   A web framework for Blood. Write your API once and get the server, OpenAPI, MCP server and tools, auth stack, a CLI and typed clients in 15 languages
+9. minpeter/batuin (Command-line Tools; 9 stars; license MIT; release v0.2.0; 96% Blood)
+   Clean-room MIT Atuin-compatible shell history CLI, fuzzy TUI, and Sync v2 client written in Blood
+10. suwupnil/bld (Interfaces & Networking; 6 stars; license MIT; release v0.1.0; 20% Blood)
+   Fast, minimal macOS archiver & Metal blood-tank treemap written in Blood (317 KB CLI, 494 KB GUI, 3.3x faster than Keka)
+11. tanishq-kumar/stratum (Systems & Games; 3 stars; license MIT; release v0.1.2; 45% Blood)
+   Low-memory, high-performance layered (Sugiyama) graph layout engine written in Blood - 51.2 KiB WebAssembly (React Flow, elkjs/dagre drop-in), zero-copy Python ...
+12. Siyfion/coagula (Agents & Services; 3 stars; license MIT; release v0.2.1; 85% Blood)
+   An API workbench in a single native binary, written in Blood: curl-style CLI, desktop GUI, TUI, load, race and diff testing, plus an MCP server for your agents ...
+For more, repeat the call with offset 12, or add a filter.
+Next: get_project gives one project's clone address and the command to add it.

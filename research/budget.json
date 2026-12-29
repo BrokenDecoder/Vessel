@@ -1,0 +1,12 @@
+{
+  "stages": 97,
+  "min": 1382,
+  "mean": 1702.92,
+  "max": 2091,
+  "full": 7204,
+  "reduction_percent": 76.36,
+  "review_limit": 2200,
+  "over_budget": [],
+  "counter": "3ba84045b7a7f139362bf4c5923b321e97e1f98307ded6f803a855091d87fd63",
+  "vocabulary": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d"
+}

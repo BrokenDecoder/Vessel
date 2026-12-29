@@ -1,0 +1,27 @@
+Search for "parser": 47 projects, showing 1 to 12
+1. TomasVotruba/php-parser-in-blood (Libraries; 1 star; license MIT; release none; 99% Blood)
+   PHP parser in Blood, a port of php-parser-in-rust
+2. sanguinemc/blood-minecraft-minimessage (Libraries; 1 star; license MIT; release v0.1.0; 60% Blood)
+   MiniMessage in Blood: original, fast parser/serializer for Minecraft chat components on mc.chat. Text-only, MIT-licensed.
+3. cjanietz/graphql.blood (Libraries; 0 stars; license MIT; release v0.1.1; 87% Blood)
+   Dependency-free GraphQL syntax parser for Blood with executable documents, SDL, values, types and schema coordinates.
+4. OneNoted/blood-shuttle (Agents & Services; 0 stars; license unknown; release v0.30.0; 87% Blood)
+   Parser generator with live parse trees, conflict explanations and error repair (LALR, LR(1)), written in Blood
+5. chneau/openhours-blood (Libraries; 0 stars; license unknown; release v0.1.0; 100% Blood)
+   High-performance OpenStreetMap opening_hours parser and interval-math evaluator in Blood
+6. fnumatic/blutwurst (Libraries; 0 stars; license MIT; release v0.1.0; 90% Blood)
+   KDL v2 parser and serializer in Blood
+7. dallas-ng/bsoup (Libraries; 3 stars; license MIT; release v0.3.0; 68% Blood)
+   Beautiful Soup for Blood: parse, search, edit and output broken HTML, plus XML such as RSS and Atom feeds.
+8. distortriver/libphonenumber.blood (Libraries; 0 stars; license Apache-2.0; release v0.1.0; 100% Blood)
+   Parse, validate and format international phone numbers in the Blood language. A port of Google's libphonenumber
+9. cortesi/blu (Systems & Games; 7 stars; license MIT; release none; 45% Blood)
+   An embeddable Luau runtime written in Blood, with a type checker, bytecode compiler, VM and WebAssembly playground.
+10. qnoox/bpypdf (Command-line Tools; 1 star; license BSD-3-Clause; release v0.1.0; 65% Blood)
+   Read, change, search and clean PDF files from Python. pypdf's API on a fast engine written in Blood.
+11. michidk/clot (Libraries; 0 stars; license MIT; release v0.3.0; 100% Blood)
+   Env variables, config files, validation rules and richer help for the Blood language's std.cli.
+12. msalexms/blood-mdblocks (Libraries; 0 stars; license MIT; release v0.1.1; 100% Blood)
+   Markdown as a flat list of blocks, for Blood programs that draw it themselves
+For more, repeat the call with offset 12, or add a filter.
+Next: get_project gives one project's clone address and the command to add it.

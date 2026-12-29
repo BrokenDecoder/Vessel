@@ -1,0 +1,85 @@
+{
+  "workflow": "port",
+  "history": [
+    {
+      "workflow": "port",
+      "target": "windows",
+      "stage": 1,
+      "role": "spec-miner",
+      "status": "passed",
+      "evidence": [
+        "examples/numstat/reference.py"
+      ],
+      "finding": "The reference consumes raw Git records with NUL terminators. Names are opaque and a paired entry counts once.",
+      "next": "Fix the supported byte and count ranges."
+    },
+    {
+      "workflow": "port",
+      "target": "windows",
+      "stage": 2,
+      "role": "architect",
+      "status": "passed",
+      "evidence": [
+        "examples/numstat/README.md"
+      ],
+      "finding": "Use a borrowed byte slice and checked unsigned counts. Only the CLI needs Stdio.",
+      "next": "Implement the parser and the edge cases."
+    },
+    {
+      "workflow": "port",
+      "target": "windows",
+      "stage": 3,
+      "role": "porter",
+      "status": "passed",
+      "evidence": [
+        "examples/numstat/main.blood",
+        "examples/numstat/numstat_tests.blood"
+      ],
+      "finding": "The pure parser handles a two-path record without retaining its names. Four tests passed under each compiler.",
+      "next": "Verify the process contract on Windows."
+    },
+    {
+      "workflow": "port",
+      "target": "windows",
+      "stage": 4,
+      "role": "windows-porter",
+      "status": "passed",
+      "evidence": [
+        "examples/numstat/main.blood",
+        "examples/numstat/comparison-022.json",
+        "examples/numstat/comparison-025.json"
+      ],
+      "finding": "The CLI now maps the two compiler runtimes to stable exit codes and diagnostic bytes.",
+      "next": "Compare against both the reference and real Git."
+    },
+    {
+      "workflow": "port",
+      "target": "windows",
+      "stage": 5,
+      "role": "parity-judge",
+      "status": "passed",
+      "evidence": [
+        "examples/numstat/comparison-025.json",
+        "examples/numstat/comparison-022.json",
+        "examples/numstat/mutations-025.json",
+        "examples/numstat/mutations-022.json"
+      ],
+      "finding": "Each build matched eight Git comparisons and 1000 synthetic cases. Five faulty variants were detected per compiler.",
+      "next": "Review limitations and compare the tested digests."
+    },
+    {
+      "workflow": "port",
+      "target": "windows",
+      "stage": 6,
+      "role": "reviewer",
+      "status": "passed",
+      "evidence": [
+        "examples/numstat/README.md",
+        "examples/numstat/compare.py",
+        "examples/numstat/mutations.py"
+      ],
+      "finding": "This is a bounded, read-only Windows filter. It cannot infer failure in an upstream Git command from empty input. No other operating system was run.",
+      "next": "Retain as an example. A host must check Git status independently."
+    }
+  ]
+}

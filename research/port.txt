@@ -1,0 +1,27 @@
+Search for "port": 231 projects, showing 1 to 12
+1. Angroys/wcwidth-port-blood (Libraries; 0 stars; license unknown; release none; 55% Blood)
+   Independent Blood port of part of the Python library wcwidth 0.9.6. How many terminal cells a text takes. Pre-alpha; build it yourself on Linux or an Apple sili...
+2. Angroys/sacrebleu-port-blood (Libraries; 0 stars; license Apache-2.0; release none; 32% Blood)
+   Independent Blood port of part of the Python library sacrebleu 2.6.0. Scoring translations against references with BLEU. Pre-alpha; build it yourself on Linux o...
+3. Charled1/blood-port (Agents & Services; 0 stars; license MPL-2.0; release none; 74% Blood)
+   MCP server, written in Blood, that checks hand-written Blood ports of Kotlin, Rust and JavaScript code against the original
+4. gonzalogjuka/bport (Command-line Tools; 0 stars; license MIT; release v0.1.0; 88% Blood)
+   See which program is using a port on Windows, and free it. Written in Blood.
+5. Kyza/blood-ports (Libraries; 2 stars; license unknown; release none; 100% Blood)
+   Pure-logic crates ported to Blood: hashers, text, unicode, codecs, formats and math
+6. Angroys/vadersentiment-blood (Libraries; 0 stars; license MIT; release none; 91% Blood)
+   Independent Blood port of part of the Python library vaderSentiment 3.3.2. Whether a short English text is positive or negative. Pre-alpha; build it yourself on...
+7. Angroys/syllapy-blood (Libraries; 0 stars; license MIT; release none; 87% Blood)
+   Independent Blood port of part of the Python library syllapy 0.8.0. Counting the syllables of English words. Pre-alpha; build it yourself on Linux or an Apple s...
+8. Angroys/opensimplex-blood (Libraries; 0 stars; license MIT; release none; 76% Blood)
+   Independent Blood port of part of the Python library opensimplex 0.4.5.1. Smooth noise for terrain and textures. Pre-alpha; build it yourself on Linux or an App...
+9. Angroys/tinysegmenter-blood (Libraries; 0 stars; license BSD-3-Clause; release none; 72% Blood)
+   Independent Blood port of part of the Python library tinysegmenter 0.4. Splitting Japanese text into words without a dictionary. Pre-alpha; build it yourself on...
+10. Angroys/timeago-blood (Libraries; 0 stars; license MIT; release none; 61% Blood)
+   Independent Blood port of part of the Python library timeago 1.0.16. Say how long ago something was, such as "3 minutes ago". Pre-alpha; build it yourself on Li...
+11. Angroys/toml-blood (Libraries; 0 stars; license MIT; release none; 59% Blood)
+   Independent Blood port of part of the Python library toml 0.10.2. Reading TOML files. Pre-alpha; build it yourself on Linux or an Apple silicon Mac.
+12. Angroys/json5-blood (Libraries; 0 stars; license unknown; release none; 51% Blood)
+   Independent Blood port of part of the Python library json5 0.17.3. Reading JSON5, which is JSON with comments, names without quotes and trailing commas. Pre-alp...
+For more, repeat the call with offset 12, or add a filter.
+Next: get_project gives one project's clone address and the command to add it.

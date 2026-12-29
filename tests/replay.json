@@ -1,0 +1,94 @@
+[
+  {
+    "start": "20261228T205626Z",
+    "sha256": "9f0bf6ddef4cf2995a344235d305f517a15fb69da2e18e90fb05f820cb061b78",
+    "cycles": 220,
+    "p50_ms": 39.85,
+    "p95_ms": 123.42,
+    "p99_ms": 332.66,
+    "failures": [
+      {
+        "i": 3354,
+        "mode": "plan",
+        "input_sha256": "47e17441efdcc4a1a9d8168eba6c96d16f6cbd788a73de77e8f54b2f3eccf348",
+        "approx_end": "2026-12-28T21:24:54.183000+00:00",
+        "original_ms": 6165.25,
+        "replay_passed": 25,
+        "max_ms": 129.86
+      },
+      {
+        "i": 4089,
+        "mode": "plan",
+        "input_sha256": "029923d68bc6b3a53534ee3a83d96c119794fbfdf3465e767cdf6b6274c98438",
+        "approx_end": "2026-12-28T21:31:28.158000+00:00",
+        "original_ms": 6814.15,
+        "replay_passed": 25,
+        "max_ms": 65.89
+      },
+      {
+        "i": 6425,
+        "mode": "plan",
+        "input_sha256": "6cf211f3d0b7324fa47f45b23c5fd96e4d9b4b6b99b85ea8b82f75403e5b488a",
+        "approx_end": "2026-12-28T21:51:23.267000+00:00",
+        "original_ms": 16796.39,
+        "replay_passed": 25,
+        "max_ms": 1090.95
+      },
+      {
+        "i": 6508,
+        "mode": "plan",
+        "input_sha256": "667f4d8165dec6e8dc9b6493025dce97e464b2e4bbf434502cf567e02053e706",
+        "approx_end": "2026-12-28T21:52:10.818000+00:00",
+        "original_ms": 5978.88,
+        "replay_passed": 25,
+        "max_ms": 60.21
+      }
+    ]
+  },
+  {
+    "start": "20261228T211816Z",
+    "sha256": "a4f8be9e20e04c3e6c98fe0965f2f104b778149c00a034de7731ce880053f8ce",
+    "cycles": 220,
+    "p50_ms": 39.17,
+    "p95_ms": 120.4,
+    "p99_ms": 290.4,
+    "failures": [
+      {
+        "i": 763,
+        "mode": "plan",
+        "input_sha256": "75abd039c03f18bcb648a1c5193f31de03f91d57ee479b58ce600de7af482539",
+        "approx_end": "2026-12-28T21:24:54.708000+00:00",
+        "original_ms": 9970.27,
+        "replay_passed": 25,
+        "max_ms": 146.68
+      },
+      {
+        "i": 1497,
+        "mode": "plan",
+        "input_sha256": "6d9696dc5c3f0f2417d9b8534a0c4b4011f7e7b3e437865d4f7911c2ae98f1e5",
+        "approx_end": "2026-12-28T21:31:29.074000+00:00",
+        "original_ms": 6922.47,
+        "replay_passed": 25,
+        "max_ms": 62.6
+      },
+      {
+        "i": 3832,
+        "mode": "plan",
+        "input_sha256": "dbef91d1c9ef684a216b7f31b534fea9edfc302e7b3e17ecfa3add27dc82828a",
+        "approx_end": "2026-12-28T21:51:24.180000+00:00",
+        "original_ms": 16778.2,
+        "replay_passed": 25,
+        "max_ms": 139.03
+      },
+      {
+        "i": 3915,
+        "mode": "plan",
+        "input_sha256": "50c4932a9ac94dfd657d8e10638618ab9fc4b4ad4b6b3dd19dca2499a7e38002",
+        "approx_end": "2026-12-28T21:52:11.730000+00:00",
+        "original_ms": 5994.9,
+        "replay_passed": 25,
+        "max_ms": 136.91
+      }
+    ]
+  }
+]

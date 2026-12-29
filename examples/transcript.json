@@ -1,0 +1,25 @@
+{
+  "workflow": "evaluate",
+  "history": [
+    {
+      "workflow": "evaluate",
+      "target": "windows",
+      "stage": 1,
+      "role": "planner",
+      "status": "passed",
+      "evidence": ["examples/cases/tasks.json"],
+      "finding": "The evaluation brief asks whether passing routing tests establishes better model answers.",
+      "next": "Compare the claim with the recorded outputs."
+    },
+    {
+      "workflow": "evaluate",
+      "target": "windows",
+      "stage": 2,
+      "role": "agent-evaluator",
+      "status": "blocked",
+      "evidence": ["tests/summary.txt"],
+      "finding": "The test log measures the router. No paired model answers were collected.",
+      "next": "With provider access, blind-score paired answers against the same rubric."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+namespace vessel
+
+test "a Windows port includes parity and host checks" {
+    let plan = route("port", "windows")
+    assert plan.contains("skills/blood-port/SKILL.md")
+    assert plan.contains("skills/blood-windows/SKILL.md")
+}
+test "unknown modes cannot select files" {
+    assert route("../anything", "windows").is_empty()
+}
+test "strip one record marker and retain inner carriage returns" {
+    assert record("a\rb\r\n") == "a\rb"
+    assert record("x\r") == "x\r"
+}
+test "port plan assigns Windows work before the parity verdict" {
+    let roles = stages("port", "windows")
+    assert roles.len() == 6
+    assert roles[3] == "windows-porter"
+    assert roles[4] == "parity-judge"
+}
+test "unknown workflow and target have no authority" {
+    assert stages("native", "../windows").is_empty()
+    assert stages("../release", "windows").is_empty()
+}
+test "linux plans omit Windows specialists" {
+    assert !stages("write", "linux").contains("windows-porter")
+}

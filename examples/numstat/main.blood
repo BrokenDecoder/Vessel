@@ -1,0 +1,71 @@
+namespace numstat
+
+/// Count changed entries, binary entries and text lines in a Git --numstat -z stream.
+@derive(Copy, std.Json)
+pub struct Totals {
+    pub files: u64 = 0
+    pub binaries: u64 = 0
+    pub added: u64 = 0
+    pub deleted: u64 = 0
+}
+
+priv fn count(data: [u8], mut pos: u64) -> u64 fails { Malformed, std.Overflow } {
+    let start = pos
+    let value = std.bytes.parse_u64(data, 10, mut pos)?
+    if pos - start > 1 && data[start] == '0' { fail Malformed { at: start } }
+    if pos == data.len || data[pos] != '\t' { fail Malformed { at: pos } }
+    pos += 1
+    value
+}
+
+priv fn skip_path(data: [u8], mut pos: u64) fails { Malformed } {
+    let end = data.find_byte(pos, data.len, 0)
+    if end == pos || end == data.len { fail Malformed { at: pos } }
+    pos = end + 1
+}
+
+/// Paths are opaque bytes. A zero before the first name announces a two-path record.
+pub fn summarize(data: [u8]) -> Totals fails { Malformed, std.Overflow } {
+    let totals = Totals {}
+    let pos: u64 = 0
+    while pos < data.len {
+        if data[pos] == '-' {
+            if data.len - pos < 4 || data[pos + 1] != '\t' || data[pos + 2] != '-' || data[pos + 3] != '\t' {
+                fail Malformed { at: pos }
+            }
+            totals.binaries += 1
+            pos += 4
+        } else {
+            let added = count(data, mut pos)?
+            let deleted = count(data, mut pos)?
+            totals.added = totals.added.checked_add(added)?
+            totals.deleted = totals.deleted.checked_add(deleted)?
+        }
+        if pos < data.len && data[pos] == 0 {
+            pos += 1
+            skip_path(data, mut pos)?
+        }
+        skip_path(data, mut pos)?
+        totals.files += 1
+    }
+    totals
+}
+
+/// Read at most one MiB. Do not emit a partial summary on failure.
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    try {
+        let data = std.sys.Stdio.read_all_bytes(1_048_576)?
+        let totals = summarize(data)?
+        std.sys.Stdio.write_out(std.json.encode(totals))?
+        0
+    } catch {
+        Malformed { .. } | std.Overflow {} => {
+            std.sys.Stdio.eprintln("numstat: invalid record or line count")
+            2
+        },
+        std.sys.IoError { .. } => {
+            std.sys.Stdio.eprintln("numstat: I/O error or input exceeds 1048576 bytes")
+            3
+        },
+    }
+}

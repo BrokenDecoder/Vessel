@@ -1,0 +1,10 @@
+{
+  "main": "vessel-connect.cjs",
+  "output": "Vessel-Connect.exe",
+  "disableExperimentalSEAWarning": true,
+  "useSnapshot": false,
+  "useCodeCache": false,
+  "assets": {
+    "node-license": "notices/NODE-LICENSE"
+  }
+}

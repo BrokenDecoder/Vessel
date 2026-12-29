@@ -1,0 +1,38 @@
+namespace vessel
+
+@derive(std.Json)
+priv struct Handoff {
+    priv workflow: str
+    priv target: str
+    priv stage: u64
+    priv role: str
+    priv status: str
+    priv evidence: Vec<str>
+    priv finding: str
+    priv next: str
+}
+
+priv fn supported(item: Handoff) -> bool {
+    if item.finding.trim().is_empty() || item.next.trim().is_empty() { return false }
+    for entry in item.evidence {
+        if entry.trim().is_empty() { return false }
+    }
+    if item.status == "passed" { return !item.evidence.is_empty() }
+    item.status == "failed" || item.status == "blocked"
+}
+
+/// Check a prefix against the independently selected workflow. No evidence is opened.
+priv fn verdict(name: str, target: str, history: Vec<Handoff>) -> str {
+    let roles = stages(name, target)
+    if history.is_empty() || history.len() > roles.len() { return "invalid" }
+    for i in 0..history.len() {
+        let item = history[i]
+        if item.workflow != name || item.target != target { return "invalid" }
+        if item.stage != i + 1 || item.role != roles[i] || !supported(item) { return "invalid" }
+        if item.status != "passed" {
+            if i + 1 != history.len() { return "invalid" }
+            return item.status.clone()
+        }
+    }
+    if history.len() == roles.len() { "complete" } else { "incomplete" }
+}

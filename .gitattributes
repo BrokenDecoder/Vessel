@@ -1,0 +1,12 @@
+# Guidance, test receipts and generated files are hashed byte for byte.
+# Preserve mixed upstream and Windows line endings on every checkout.
+* -text whitespace=cr-at-eol
+*.exe binary
+*.png binary
+*.blood diff
+vessel-connect.cjs linguist-generated=true
+guide.html linguist-generated=true
+Vessel.md linguist-generated=true
+connect/vessel/references/*.md linguist-generated=true
+tests/results.jsonl linguist-generated=true
+notices/** linguist-vendored=true -whitespace

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-@CSS_SHA@'; script-src 'sha256-@JS_SHA@'; base-uri 'none'; form-action 'none'">
+<title>Vessel · Blood workflows</title>
+<style>
+:root{color-scheme:light;--ink:#182a2b;--accent:#b12a39;--muted:#526568;--wash:#f4f5f1;--edge:#d8dfdc;--green:#136359;--pale:#e3f2ec;--mono:Consolas,'SFMono-Regular',monospace}
+*{box-sizing:border-box}
+html{font:16px/1.5 'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--wash)}
+body,p,h1,h2,h3{margin:0}
+button,select{font:inherit;color:inherit;background:#fff;cursor:pointer;border:1px solid var(--edge);border-radius:9px;padding:9px 15px;font-weight:600}
+select{padding-right:20px}button:hover:not(:disabled),select:hover{border-color:var(--green);color:var(--green)}button:disabled{opacity:.39;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cf8128;outline-offset:3px}
+a{color:var(--green);text-underline-offset:3px}
+header,.section,.grid,footer{width:min(1200px,92%);margin:auto}
+.bar{color:white;background:#142d30}header,.row,.grow,.brand,footer,.section{display:flex;gap:14px;align-items:center}header{height:74px}.grow{flex:1}.brand{font-size:24px;font-weight:700;letter-spacing:-.6px;gap:8px}
+header .tag{font:13px var(--mono);color:#c7dbd6;border-left:1px solid #597076;padding-left:17px;margin-left:6px}header a{color:#d0ebe5;font-size:14px}
+.offline{display:flex;align-items:center;gap:8px;font-size:14px;color:#d9ede7}
+.offline:before{content:'';width:8px;height:8px;background:#88dabe;border-radius:100%}
+.section{padding:27px 0 23px;align-items:end}.section label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.section>div{flex:1}.section .target{flex:0 0 auto}.section select{min-width:154px}
+.eyebrow{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:var(--muted)}
+#route{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}#route button{background:none;border-color:transparent;font-size:15px;padding:9px 16px}#route button[aria-pressed=true]{color:white;background:#193c3e}
+.grid{display:grid;grid-template-columns:294px minmax(0,1fr);gap:22px;align-items:start}
+aside,article{border:1px solid var(--edge);background:#fff;border-radius:16px;box-shadow:0 4px 12px #182a2b05}
+aside{padding:22px 13px}aside h2{font-size:21px;font-weight:650;padding:0 10px 5px;letter-spacing:-.3px}#lead{font-size:14px;line-height:1.5;color:var(--muted);padding:0 10px 18px}
+#steps{display:grid;gap:5px}#steps button{border:1px solid transparent;text-align:left;display:flex;align-items:center;gap:12px;padding:11px 10px;font-size:15px;font-weight:550}
+#steps .n{display:grid;place-content:center;min-width:28px;height:28px;font:14px var(--mono);border-radius:50%;background:var(--wash);color:var(--muted)}
+#steps button[aria-current=step]{background:var(--pale);color:#0c5348;border-color:#cbe5db}
+#steps button[aria-current=step] .n{background:var(--green);color:white}
+#steps button:hover{border-color:var(--edge)}.legend{border-top:1px solid var(--edge);padding:16px 10px 0;margin:16px 1px 0;font-size:13px;color:var(--muted)}
+article{padding:27px 32px 22px}article>.row{flex-wrap:wrap;gap:10px}#stepName{color:var(--accent)}.pill{font-size:12px;font-weight:600;white-space:nowrap;border-radius:99px;padding:4px 11px;background:#edf2f1;color:#3f585a}.pill.edit{background:#fbebdf;color:#8d4d14}
+#title{font-size:clamp(24px,2.25vw,32px);line-height:1.21;letter-spacing:-.8px;font-weight:670;margin:16px 0 21px;max-width:30em}
+.notes{display:grid;gap:14px}.note{display:grid;grid-template-columns:108px minmax(0,1fr);gap:6px;border-top:1px solid #e4eae7;padding-top:14px}
+.note h3{font-size:15px;color:var(--green)}.note p{font-size:15px;line-height:1.55;color:#233a3b;overflow-wrap:anywhere}
+.metrics{padding:13px 0 11px;border-top:1px solid var(--edge);margin-top:19px}#tokens{font:600 14px var(--mono);color:var(--ink)}
+.sub{font-size:13px;color:var(--muted)}.primary{display:flex;align-items:center;justify-content:center;gap:9px;color:white;background:#a72536;border-color:#a72536;font-size:14px}.primary:hover:not(:disabled){color:#fff;background:#8c1d2c;border-color:#8c1d2c}
+summary{cursor:pointer;padding:11px 0;color:var(--green);font-size:14px;font-weight:600}
+pre{max-height:440px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;padding:15px;background:var(--wash);border-radius:10px;font-size:13px}#files{padding-left:18px;overflow-wrap:anywhere;font:13px/1.6 var(--mono)}
+.actions{border-top:1px solid var(--edge);margin-top:4px;padding-top:16px;justify-content:space-between}.actions button{font-size:14px}#notice{font-size:13px;color:var(--green)}#platform{font-size:13px;background:#fbefcb;padding:9px 12px;border-radius:8px;margin-bottom:10px}footer{padding:20px 0 32px;font-size:13px;color:var(--muted);flex-wrap:wrap}.id{font-family:var(--mono);overflow-wrap:anywhere}
+@media(max-width:940px){.grid{grid-template-columns:240px minmax(0,1fr);gap:12px}article{padding:24px}.note{grid-template-columns:1fr}#route button{padding:8px 11px}.section{align-items:start}.row{flex-wrap:wrap}.metrics>div{min-width:190px}.row.metrics{gap:8px}aside{padding-inline:9px}}
+@media(max-width:730px){header{height:62px}.tag,header a{display:none}.grid{display:block}aside{padding:15px 10px;margin-bottom:12px}aside h2{font-size:18px}#lead{padding-bottom:11px}#steps{display:flex;flex-wrap:wrap;gap:4px}#steps button{padding:6px 8px;font-size:13px;gap:5px}#steps .n{min-width:23px;height:23px;font-size:12px}.legend{margin-top:10px;padding-top:10px}.section{flex-direction:column-reverse;gap:11px;padding:16px 0}.target{width:100%;display:flex;align-items:center;justify-content:space-between}.section label{margin:0}#route{gap:2px}#route button{font-size:14px;padding:7px 10px}article{padding:19px}#title{font-size:24px}.note p{font-size:15px}.metrics .primary{width:100%}.actions{gap:6px}.actions button{padding:8px 10px}.actions #notice{order:3;flex-basis:100%}footer{align-items:flex-start;flex-direction:column;gap:5px}footer .grow{display:none}}
+.connect{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;background:#d6f4e7;color:#113c35;border:1px solid #d6f4e7;font-size:14px}
+.connect:hover:not(:disabled){background:white;color:#102f29;border-color:white}
+dialog{color:var(--ink);width:min(580px,94vw);border:1px solid var(--edge);border-radius:18px;padding:0;max-height:92dvh;box-shadow:0 20px 75px #0d292d42}
+dialog::backdrop{background:rgba(8,32,34,.56)}.setup{padding:26px 28px 22px}.setup .row{justify-content:space-between;gap:8px}
+.setup h2{font-size:25px;letter-spacing:-.6px}.setup label{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.setup select{display:block;width:100%;font-size:15px;margin-top:5px;min-height:42px;padding:8px 10px}
+.setup p{font-size:15px;line-height:1.55}.setup .intro{margin:6px 0 20px;font-size:14px;color:var(--muted)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.setup #closeSetup{padding:6px 10px;line-height:1;font-size:23px;color:var(--muted);border:0}
+.setup .how{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--edge)}
+.how h3{font-size:17px;margin:0 0 6px;line-height:1.3;color:#07584d}
+.setup pre{font-family:var(--mono);background:#edf3f0;word-break:break-word;border:1px solid #e4ede9;max-height:210px;line-height:1.5;user-select:all}
+.setup .bottom{border-top:1px solid var(--edge);margin-top:17px;padding-top:13px;font-size:13px;color:var(--muted)}
+.setup #copied{color:var(--green);font-size:13px}.setup a.primary{text-decoration:none;padding:10px 14px;border-radius:9px;font-weight:600;width:fit-content;margin-top:14px}
+.metrics .usage{flex:1}
+.setup [tabindex]:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:620px){header .offline{display:none}.connect{padding:7px 10px;gap:6px;font-size:13px}.setup{padding:20px}.setup h2{font-size:22px}}
+@media(max-width:430px){.pick{grid-template-columns:1fr}.setup .intro{margin-bottom:12px}.setup #copySetup{width:100%}.setup{padding:16px}.setup .how{margin-top:13px}.setup .bottom{margin-top:12px}}
+#fromClone{margin:12px 0 0;cursor:pointer}#fromClone input{vertical-align:middle;accent-color:var(--green);width:16px;height:16px;margin:0 6px 2px 0}#fromClone input:focus-visible{outline:3px solid #cf8128;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="bar"><header>
+<div class="grow"><span class="brand"><svg aria-hidden="true" width="30" height="36" viewBox="0 0 32 38" fill="none"><path d="M16 1C13 8 2 17 2 24a14 14 0 0 0 28 0C30 17 19 8 16 1Z" fill="#ff8084"/><path d="m9 18 7 12 7-12" stroke="#142d30" stroke-width="3.2" stroke-linejoin="round"/></svg>Vessel</span><span class="tag">BLOOD WORKFLOWS</span></div>
+<a href="examples/numstat/README.md">Worked port</a><span class="offline">Offline guide</span>
+<button class="connect" id="connect" aria-haspopup="dialog" aria-controls="setup"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><path d="M8 8h8v4a4 4 0 0 1-8 0zM10 8V4m4 4V4m-2 12v4M6 8h12"/></svg>Connect an agent</button>
+</header></div>
+<dialog id="setup" aria-labelledby="setupHeading">
+<div class="setup">
+<div class="row"><h2 id="setupHeading">Connect an agent</h2><button aria-label="Close" id="closeSetup">×</button></div>
+<p class="intro">Start a new chat with Blood rules in place. Your assistant can load the matching workflow and roles when needed.</p>
+<label for="host">Coding assistant</label>
+<select id="host">
+<option value="auto">Automatic setup</option>
+<optgroup label="Personal or project setup">
+<option value="codex">Codex</option><option value="claude">Claude Code</option><option value="opencode">OpenCode</option>
+<option value="gemini">Gemini CLI</option><option value="copilot">GitHub Copilot CLI</option><option value="antigravity">Google Antigravity</option></optgroup>
+<optgroup label="Project setup">
+<option value="cursor">Cursor</option><option value="cline">Cline</option><option value="roo">Roo Code</option>
+<option value="windsurf">Windsurf</option><option value="kiro">Kiro</option><option value="agents">Other AGENTS.md client</option></optgroup>
+<optgroup label="Other assistants"><option value="mcp">MCP client</option><option value="chat">Chat or custom instructions</option></optgroup>
+</select>
+<div class="pick" id="pick">
+<label>Scope<select id="scope"><option value="user">My account</option><option value="project">One project</option></select></label>
+<label>Action<select id="action"><option value="connect">Connect</option><option value="preview">Preview changes</option><option value="status">Check status</option><option value="disconnect">Disconnect</option></select></label>
+</div>
+<label id="fromClone" hidden><input type="checkbox" id="useNode">Use Node.js instead of the Windows app (Git clone)</label>
+<div class="how" aria-live="polite">
+<h3 id="setupTitle"></h3><p id="setupInfo"></p>
+<a id="attachment" class="primary" href="Vessel.md" download="Vessel.md" hidden>Save Vessel.md</a>
+<pre id="snippet" tabindex="0" aria-label="Connection text"></pre>
+</div>
+<div class="row" id="setupActions"><span id="copied" role="status"></span><button class="primary" id="copySetup">Copy command</button></div>
+<p class="bottom"><span id="setupNote"></span> <a href="CONNECT.md">Setup manual</a></p>
+</div>
+</dialog>
+<main>
+<section class="section" aria-label="Plan selection">
+<div><div class="eyebrow">Workflow</div><nav id="route" aria-label="Workflow"></nav></div>
+<div class="target"><label for="target">Target platform</label><select id="target"><option value="windows">Windows</option><option value="linux">Linux</option><option value="macos">macOS</option></select></div>
+</section>
+<div class="grid">
+<aside><h2 id="flowTitle"></h2><p id="lead"></p><nav id="steps" aria-label="Stages"></nav><p class="legend">Use one role at a time in the same session. Selecting a stage never starts an agent or grants permission.</p></aside>
+<article aria-labelledby="title">
+<div id="platform" hidden>Only the Windows build has run here. This platform is a planning option.</div>
+<div class="row"><span id="stepName" class="eyebrow grow"></span><span id="intent" class="pill"></span></div>
+<h1 id="title"></h1>
+<div id="notes" class="notes"></div>
+<div class="row metrics">
+<div class="usage"><div id="tokens"></div><div class="sub" id="count"></div></div>
+<button class="primary" id="copy"><svg aria-hidden="true" width="17" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="6" width="10" height="12" rx="2"/><path d="M4 14H3V2h10v1"/></svg>Copy stage guidance</button>
+</div>
+<details id="details"><summary id="sources">Inspect guidance</summary><ul id="files"></ul><pre id="body" tabindex="0"></pre></details>
+<div class="row actions"><button id="prev">← Previous</button><span id="notice" role="status"></span><button id="next">Next stage →</button></div>
+</article></div>
+</main>
+<noscript>Open README.md for the plain text guide. This interactive view needs local JavaScript.</noscript>
+<footer><span>Blood 0.0.25 · Router <span class="id" id="digest"></span></span><span class="grow"></span><a href="README.md">Pack manual</a><a href="workflows/audit.md">Audit a handoff</a><a href="examples/windows-port.json">Windows example</a></footer>
+<script id="data" type="application/json">@VESSEL_DATA@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {pages,files,digest}=JSON.parse($('data').textContent);
+const names={write:'Write',port:'Port',review:'Review',repair:'Repair',native:'Native',optimize:'Optimize',release:'Release',evaluate:'Evaluate'};
+const briefs={
+write:'Define the observable behavior and prove it through a caller.',
+port:'Compare the new Blood implementation with an independent reference.',
+review:'Inspect the diff and its callers without editing the project.',
+repair:'Reproduce the first failure and verify the fix with the same command.',
+native:'Check the calling convention, ownership and cleanup on the target.',
+optimize:'Compare matching inputs before and after a measured change.',
+release:'Try the packaged tool from a clean directory before handoff.',
+evaluate:'Check each claim against independent observations.'};
+const label=role=>role.replaceAll('-',' ').replace(/^\w/,s=>s.toUpperCase()).replace(/^Ffi /,'FFI ').replace(/^Tdd /,'TDD ');
+const turn=(flow,os,index)=>{location.hash=[flow,os,index].join('/')};
+function item(parent,value,active,attribute,go,index){
+  const b=document.createElement('button');
+  if(index){const n=document.createElement('span');n.className='n';n.textContent=String(index);b.append(n)}
+  b.append(document.createTextNode(value));
+  b.setAttribute(attribute,active?(index?'step':'true'):'false');
+  b.onclick=go;parent.append(b);
+}
+function render(){
+  let key=location.hash.slice(1);
+  if(!Object.hasOwn(pages,key)) key='port/windows/1';
+  const [flow,os,s]=key.split('/'),i=Number(s),page=pages[key];
+  const {role,roles,changesSource,guidanceTokens}=page;
+  $('route').replaceChildren();$('steps').replaceChildren();$('notes').replaceChildren();$('files').replaceChildren();
+  $('notice').textContent='';$('details').open=false;
+  $('target').value=os;$('target').onchange=()=>turn(flow,$('target').value,1);
+  for(const [name,text] of Object.entries(names))item($('route'),text,name===flow,'aria-pressed',()=>turn(name,os,1));
+  $('flowTitle').textContent=names[flow]+' workflow';
+  $('lead').textContent=briefs[flow];
+  roles.forEach((r,n)=>item($('steps'),label(r),i===n+1,'aria-current',()=>turn(flow,os,n+1),n+1));
+  $('platform').hidden=os==='windows';
+  $('stepName').textContent='Stage '+i+' of '+roles.length+'  /  '+label(role);
+  $('intent').className='pill'+(changesSource?' edit':'');
+  $('intent').textContent=changesSource?'Edits may be needed':'Read-only stage';
+  const instruction=files['agents/'+role+'.md'].replaceAll('\r\n','\n');
+  $('title').textContent=instruction.match(/^# (.+)$/m)[1];
+  document.title=names[flow]+' · '+label(role)+' · Vessel';
+  for(const part of instruction.split(/^## /m).slice(1)){
+    const [head,...lines]=part.split('\n');
+    const section=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('p');
+    section.className='note';h.textContent=head;p.textContent=lines.join('\n').trim();
+    section.append(h,p);$('notes').append(section);
+  }
+  $('tokens').textContent=guidanceTokens.toLocaleString('en-US')+' tokens';
+  $('count').textContent='o200k_base · guidance only';
+  $('sources').textContent='Inspect all '+page.files.length+' files in this stage';
+  for(const name of page.files){const li=document.createElement('li');li.textContent=name;$('files').append(li)}
+  $('body').textContent=page.heading+page.files.map(name=>files[name]).join('\n');
+  $('digest').textContent=digest.slice(0,12);
+  $('prev').disabled=i===1;$('next').disabled=i===roles.length;
+  $('prev').onclick=()=>turn(flow,os,i-1);$('next').onclick=()=>turn(flow,os,i+1);
+}
+$('copy').onclick=async()=>{
+  const original=location.hash;
+  try{
+    await navigator.clipboard.writeText($('body').textContent);
+    if(original===location.hash)$('notice').textContent='Stage guidance copied.';
+  }catch{
+    if(original!==location.hash)return;
+    $('details').open=true;
+    // Selection in Firefox renders CR and LF as two separate breaks.
+    $('body').textContent=$('body').textContent.replace(/\r\n/g,'\n');
+    const range=document.createRange();range.selectNodeContents($('body'));
+    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+    $('notice').textContent='Text selected. Use Ctrl+C or ⌘C to copy.';
+    $('body').focus();
+  }
+};
+// Show text only. Connecting is always an explicit action outside the page.
+function setupView(){
+  const id=$('host').value,name=$('host').selectedOptions[0].textContent;
+  const personal=['codex','claude','opencode','gemini','copilot','antigravity'].includes(id);
+  const other=id==='mcp'||id==='chat';
+  $('copied').textContent='';
+  $('pick').hidden=other;
+  $('scope').disabled=!personal&&id!=='auto';
+  if($('scope').disabled)$('scope').value='project';
+  const project=$('scope').value==='project',action=$('action').value;
+  let dir='';
+  if(location.protocol==='file:'&&!location.host){
+    try{dir=decodeURIComponent(new URL('.',location.href).pathname)}catch{}
+  }
+  if(/[\u0000-\u001f\u007f]/.test(dir)||dir.startsWith('//'))dir='';
+  const win=/^\/[A-Za-z]:\//.test(dir);
+  if(win)dir=dir.slice(1).replaceAll('/','\\');
+  $('fromClone').hidden=!win||id==='chat';
+  const app=win&&!$('useNode').checked;
+  const file=dir+(app?'Vessel-Connect.exe':'vessel-connect.cjs');
+  const quote=win?s=>"'"+s.replace(/['\u2018-\u201b]/g,"$&$&")+"'":s=>"'"+s.replaceAll("'","'\\''")+"'";
+  const cli=(app?'& ':'node ')+quote(file);
+  const control=action==='preview'?'connect --dry-run':action;
+  const selected=id==='auto'?(project?'all':''):id;
+  const cmd=cli+' '+control+(project?' --project .':'')+(selected?' --agents '+selected:'');
+  const describe={
+    connect:'Open a fresh session after setup. Use a normal Blood request.',
+    preview:'Preview lists each proposed change without writing files.',
+    status:'Ready means all managed files match. Restart the client after changes.',
+    disconnect:'Removes Vessel’s own files and rule section. Edited files stop removal for review.'
+  };
+  let title,info,body=cmd,note=describe[action],copy='Copy command';
+  if(id==='chat'){
+    title='Attach one Markdown file';
+    info='Add Vessel.md to the conversation or the client’s project knowledge. Ask it to use Vessel for Blood work. The file contains the rules, all eight workflows and 17 roles.';
+    note='A normal attachment applies only where the client keeps it. For a shorter prompt, copy one stage from the guide.';
+  }else if(id==='mcp'){
+    title='Add a local stdio server';
+    info='Merge this entry into the client’s MCP settings. Restart and check for vessel_guide and vessel_plan. Keep the connector at this path.';
+    const entry=app?{command:file,args:['mcp']}:{command:'node',args:[file,'mcp']};
+    body=dir?JSON.stringify({mcpServers:{vessel:entry}},null,2):cli+' mcp-config';
+    if(dir)copy='Copy configuration';
+    note='This server only returns guidance. Automatic tool use depends on the client.';
+  }else{
+    const place=app?'PowerShell':(win?'PowerShell':'a terminal')+' with Node.js 22 or later';
+    const quick=app&&action==='connect'&&id==='auto';
+    const suffix=id==='auto'?(project?' for all project clients':' for detected clients'):' · '+name;
+    title=quick?(project?'Connect one project':'Double-click Vessel-Connect.exe'):$('action').selectedOptions[0].textContent+suffix;
+    info=project?'In '+place+', open the project root. The command targets this folder and includes one shared Vessel skill.':
+      id==='auto'?'Vessel checks for Codex, Claude Code, OpenCode, Gemini CLI, Copilot CLI and Antigravity. '+(quick?'You can also use this PowerShell command.':'Run this in '+place+'.'):
+      'Run this in '+place+' to use the '+name+' setup for this account. It includes a Blood rule and a local skill.';
+    if(quick&&project)info='Drag your project folder onto Vessel-Connect.exe to add all supported project rules and one shared skill. Or open PowerShell in the project and run this command.';
+    if(!dir){
+      info='Extract the pack and open guide.html from disk for exact local paths. Run from the Vessel folder using Node.js 22 or later.';
+      if(project)body=cmd.replace(' --project .'," --project 'PROJECT_DIRECTORY'");
+    }
+  }
+  $('setupTitle').textContent=title;$('setupInfo').textContent=info;$('setupNote').textContent=note;
+  $('attachment').hidden=id!=='chat';$('snippet').hidden=$('setupActions').hidden=id==='chat';
+  $('snippet').textContent=id==='chat'?'':body;$('copySetup').textContent=copy;
+}
+$('host').onchange=()=>{$('scope').value='user';$('action').value='connect';setupView()};
+$('scope').onchange=$('action').onchange=$('useNode').onchange=setupView;
+function openSetup(){
+  setupView();
+  if(!$('setup').open)$('setup').showModal();
+}
+$('connect').onclick=openSetup;
+$('closeSetup').onclick=()=>$('setup').close();
+$('copySetup').onclick=async()=>{
+  const s=$('snippet').textContent;
+  try{
+    await navigator.clipboard.writeText(s);
+    if(s===$('snippet').textContent)$('copied').textContent='Copied. Nothing has run.';
+  }catch{
+    if(s!==$('snippet').textContent)return;
+    const r=document.createRange();r.selectNodeContents($('snippet'));
+    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(r);
+    $('snippet').focus();$('copied').textContent='Selected. Press Ctrl+C or ⌘C.';
+  }
+};
+addEventListener('hashchange',()=>{
+  if(location.hash==='#connect')return openSetup();
+  if($('setup').open)$('setup').close();
+  render();
+});
+render();
+if(location.hash==='#connect')openSetup();
+</script>
+</body>
+</html>

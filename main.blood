@@ -1,0 +1,40 @@
+namespace vessel
+
+/// Strip exactly one LF or CRLF from a UTF-8 record.
+pub fn record(text: str) -> str {
+    let end = text.len()
+    if end == 0 || text.byte(end - 1) != '\n' { return text.clone() }
+    let width: u64 = if end > 1 && text.byte(end - 2) == '\r' { 2 } else { 1 }
+    text[0..end - width]
+}
+
+/// Only literal paths from the pack are returned.
+pub fn route(mode: str, target: str) -> Vec<str> {
+    if stages(mode, target).is_empty() { return [] }
+    let files: Vec<str> = ["contexts/$mode.md", "skills/blood-$mode/SKILL.md", "rules/blood/contracts.md", "rules/blood/verification.md"]
+    if mode == "port" || mode == "native" || mode == "optimize" { files.push("rules/blood/parity.md") }
+    if target == "windows" { files.push("skills/blood-windows/SKILL.md") }
+    files
+}
+
+@derive(std.Json)
+priv struct Request { priv mode: str, priv target: str, priv text: str }
+
+@derive(std.Json)
+priv struct Transcript { priv workflow: str, priv history: Vec<Handoff> }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, Malformed, std.json.Bad } {
+    let raw = std.sys.Stdio.read_all_bytes(65536)?
+    let req = std.json.decode<Request>(raw.to_str()?)?
+    let answer = if req.mode == "audit" {
+        let data = std.json.decode<Transcript>(req.text)?
+        std.json.encode(verdict(data.workflow, req.target, data.history))
+    } else if req.mode == "record" {
+        std.json.encode(record(req.text))
+    } else if req.mode == "plan" {
+        std.json.encode(plan(req.text, req.target))
+    } else {
+        std.json.encode(route(req.mode, req.target))
+    }
+    std.sys.Stdio.write_out(std.bytes.of_str(answer))?
+}

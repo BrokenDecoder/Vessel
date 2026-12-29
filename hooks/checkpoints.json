@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "automaticExecution": false,
+  "events": {
+    "start": [
+      "Confirm scope and compiler pin",
+      "Record workspace and original revision"
+    ],
+    "beforeEdit": [
+      "Check stage intent and user permission",
+      "Capture a failing example"
+    ],
+    "afterEdit": [
+      "Run reaching tests",
+      "Inspect changed files and caller impact"
+    ],
+    "beforeHandoff": [
+      "Check evidence and status",
+      "Keep sensitive data out of logs"
+    ],
+    "finish": [
+      "Run check, lint and build where applicable",
+      "Report untested cases and rollback"
+    ]
+  }
+}

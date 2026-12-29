@@ -1,0 +1,27 @@
+Search for "rust": 55 projects, showing 1 to 12
+1. apoorvdarshan/dax-in-rust (Libraries; 1 star; license unknown; release none; 53% Blood)
+   Dax's watercolour profile picture, painted procedurally in pure Rust and in Blood: no image files, no crates.
+2. henrydennis/petal (Command-line Tools; 115 stars; license MIT; release v0.7.0; 99% Blood)
+   A fast, exact disk-space explorer for macOS with a live sunburst chart. Rust + GPUI.
+3. robzilla1738/blood-transfusion (Interfaces & Networking; 32 stars; license MIT; release v0.1.0; 83% Blood)
+   Send files between two computers with a short code. End-to-end encrypted, no accounts. Written in Blood, with a small desktop window in Rust.
+4. haalp/paint2blood (Agents & Services; 15 stars; license MIT; release none; 100% Blood)
+   Paint your code in Blood. Check every function. Benchmark it. Port Python, Go, TypeScript and Rust to Blood, checked against the original.
+5. nazeeh111/blood-anything (Agents & Services; 6 stars; license MIT; release none; 3% Blood)
+   Rewrite your app in Blood, one function at a time. Check behavior and speed against the original at every step. Works with Python, JavaScript, TypeScript, Rust,...
+6. cyuxSz/KOVAL (Agents & Services; 1 star; license MIT; release v1.6.0; 1% Blood)
+   KOVAL — Evolutionary Rust ⇄ Blood superoptimization engine (P1..Pn beam search, bit-exact SHA-256 oracle, Blood v0.0.22 + Forge v0.2.3, hardware telemetry, ...
+7. 207studio-oss/aether (Agents & Services; 0 stars; license MIT; release nightly; 95% Blood)
+   Pure Rust execution harness built for agent swarms, not humans — 202 Turn-0 tok, 2.33 ms boot, 3.94 MB idle, OS Seatbelt, 12.35× fewer tok vs Codex
+8. bayfitt/blood-reader-iteration (Guides & Lists; 0 stars; license Apache-2.0; release none; 43% Blood)
+   Small Blood and Rust iteration probes for Private Reader text-processing behavior
+9. raniellimontagna/blood-bench (Agents & Services; 0 stars; license MIT; release none; 12% Blood)
+   Blood and Rattle, two languages released in December 2026, against Rust, Go and Node: the same HTTP + SQLite API, five times.
+10. Dafenxz0/blooddesk (Interfaces & Networking; 0 stars; license MIT; release v0.4.0; 47% Blood)
+   Ultra-fast, memory-safe AnyDesk/RustDesk reimagined in Blood: 1.2 MB single binary, 5.4 MiB RAM, 64x64 dirty-tile codec, unified hbbs+hbbr server, formal pkg/ve...
+11. quiet-ghost/learn-blood (Guides & Lists; 0 stars; license MIT; release none; 100% Blood)
+   Learn the Blood programming language by fixing small broken programs. 114 hands-on exercises, Rustlings-style.
+12. nexxeln/torrential (Agents & Services; 184 stars; license MIT; release v0.9.1; 56% Blood)
+   Find films and shows, and watch them on your computer, phone, or TV while they download.
+For more, repeat the call with offset 12, or add a filter.
+Next: get_project gives one project's clone address and the command to add it.

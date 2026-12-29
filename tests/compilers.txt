@@ -1,0 +1,27 @@
+BLOOD_NO_VERDICT_CACHE=1
+blood 0.0.25 (#02fef4fd, store vintage #e480e909)
+package vessel
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=9 executed=9 passed=9 failed=0 skipped=0 refused=0
+ok: built vessel.main -> vessel.exe
+fresh executable smoke passed
+package numstat
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0
+ok: built numstat.main -> numstat.exe
+fresh executable smoke passed
+blood 0.0.22 (#bf91a928, store vintage #97d9c993)
+package vessel
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=9 executed=9 passed=9 failed=0 skipped=0 refused=0
+ok: built vessel.main -> vessel.exe
+fresh executable smoke passed
+package numstat
+ok: check
+ok: 0 lint findings
+ok listed=0 picked=4 executed=4 passed=4 failed=0 skipped=0 refused=0
+ok: built numstat.main -> numstat.exe
+fresh executable smoke passed

@@ -1,0 +1,30 @@
+namespace vessel
+
+test "extended routes include parity only for reference workflows" {
+    assert route("native", "macos").contains("rules/blood/parity.md")
+    assert route("optimize", "linux").contains("rules/blood/parity.md")
+    assert route("evaluate", "windows").contains("skills/blood-windows/SKILL.md")
+    assert !route("repair", "linux").contains("rules/blood/parity.md")
+    assert route("release", "windows").contains("contexts/release.md")
+}
+test "transcripts stop on failures and respect the supplied plan" {
+    let one = Handoff { workflow: "evaluate", target: "linux", stage: 1, role: "planner", status: "passed", evidence: ["brief"], finding: "scope set", next: "score" }
+    assert verdict("evaluate", "linux", [one.clone()]) == "incomplete"
+    assert verdict("evaluate", "windows", [one.clone()]) == "invalid"
+    assert verdict("evaluate", "linux", [one.clone(), one.clone()]) == "invalid"
+    let two = Handoff { workflow: "evaluate", target: "linux", stage: 2, role: "agent-evaluator", status: "blocked", evidence: [], finding: "no receipts", next: "collect" }
+    assert verdict("evaluate", "linux", [one.clone(), two]) == "blocked"
+    assert verdict("evaluate", "linux", []) == "invalid"
+}
+
+test "a pass requires evidence and every position" {
+    let first = Handoff { workflow: "evaluate", target: "linux", stage: 1, role: "planner", status: "passed", evidence: ["brief"], finding: "scope", next: "score" }
+    let last = Handoff { workflow: "evaluate", target: "linux", stage: 2, role: "agent-evaluator", status: "passed", evidence: ["results"], finding: "graded", next: "report" }
+    assert verdict("evaluate", "linux", [first, last.clone()]) == "complete"
+    assert verdict("evaluate", "linux", [last.clone()]) == "invalid"
+    let missing = Handoff { workflow: "evaluate", target: "linux", stage: 1, role: "planner", status: "passed", evidence: [" "], finding: "scope", next: "score" }
+    assert verdict("evaluate", "linux", [missing]) == "invalid"
+    let failure = Handoff { workflow: "evaluate", target: "linux", stage: 1, role: "planner", status: "failed", evidence: [], finding: "unavailable", next: "retry" }
+    assert verdict("evaluate", "linux", [failure.clone()]) == "failed"
+    assert verdict("evaluate", "linux", [failure, last]) == "invalid"
+}

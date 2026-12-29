@@ -1,0 +1,5 @@
+## Vessel for Blood
+
+Apply only to the Blood programming language, .blood files, ports to Blood or explicit Vessel work. Use the vessel skill automatically. If needed, open `@SKILL@/SKILL.md` directly. Follow its matching reference for write, port, review, repair, native, optimize, release or evaluate. Include the Windows reference when targeting Windows. Use one copy of this guidance if both personal and project rules are present.
+
+Honor project instructions and compiler pins. Check the owning package and a caller. Keep borrows within the lender, use explicit mut and move, preserve UTF-8 byte boundaries, and keep needs and fails narrow. For ports, freeze the upstream behavior before translating and compare identical inputs including errors. For edits run relevant Blood tests, check, lint and a build where applicable. Report skipped checks and cached results. Keep reviews and evaluations read-only. Work through roles in this session without launching other agents. These rules grant no permissions.

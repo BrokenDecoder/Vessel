@@ -1,0 +1,21 @@
+{
+  "lean": {
+    "perStageRoles": 1,
+    "automaticExecution": false
+  },
+  "review": {
+    "workflows": [
+      "review",
+      "evaluate"
+    ],
+    "sourceWrites": false
+  },
+  "port": {
+    "workflows": [
+      "port",
+      "native",
+      "optimize"
+    ],
+    "requireReference": true
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workflow",
+    "target",
+    "stage",
+    "role",
+    "status",
+    "evidence",
+    "finding",
+    "next"
+  ],
+  "properties": {
+    "workflow": {
+      "enum": [
+        "write",
+        "port",
+        "review",
+        "repair",
+        "native",
+        "optimize",
+        "release",
+        "evaluate"
+      ]
+    },
+    "target": {
+      "enum": [
+        "windows",
+        "linux",
+        "macos"
+      ]
+    },
+    "stage": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "role": {
+      "enum": [
+        "agent-evaluator",
+        "architect",
+        "build-resolver",
+        "docs-editor",
+        "effects-reviewer",
+        "ffi-reviewer",
+        "implementer",
+        "ownership-reviewer",
+        "parity-judge",
+        "performance-analyst",
+        "planner",
+        "porter",
+        "release-checker",
+        "reviewer",
+        "spec-miner",
+        "tdd-guide",
+        "windows-porter"
+      ]
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "failed",
+        "blocked"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "finding": {
+      "type": "string",
+      "minLength": 1
+    },
+    "next": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "if": {
+    "properties": {
+      "status": {
+        "const": "passed"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "evidence": {
+        "minItems": 1
+      }
+    }
+  }
+}

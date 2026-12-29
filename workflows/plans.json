@@ -1,0 +1,115 @@
+{
+  "write": {
+    "default": [
+      "planner",
+      "tdd-guide",
+      "implementer",
+      "ownership-reviewer",
+      "reviewer"
+    ],
+    "windows": [
+      "planner",
+      "tdd-guide",
+      "implementer",
+      "ownership-reviewer",
+      "reviewer"
+    ]
+  },
+  "port": {
+    "default": [
+      "spec-miner",
+      "architect",
+      "porter",
+      "parity-judge",
+      "reviewer"
+    ],
+    "windows": [
+      "spec-miner",
+      "architect",
+      "porter",
+      "windows-porter",
+      "parity-judge",
+      "reviewer"
+    ]
+  },
+  "review": {
+    "default": [
+      "ownership-reviewer",
+      "effects-reviewer",
+      "reviewer"
+    ],
+    "windows": [
+      "ownership-reviewer",
+      "effects-reviewer",
+      "reviewer"
+    ]
+  },
+  "repair": {
+    "default": [
+      "build-resolver",
+      "tdd-guide",
+      "implementer",
+      "reviewer"
+    ],
+    "windows": [
+      "build-resolver",
+      "tdd-guide",
+      "implementer",
+      "reviewer"
+    ]
+  },
+  "native": {
+    "default": [
+      "architect",
+      "ffi-reviewer",
+      "porter",
+      "parity-judge",
+      "reviewer"
+    ],
+    "windows": [
+      "architect",
+      "ffi-reviewer",
+      "porter",
+      "parity-judge",
+      "reviewer"
+    ]
+  },
+  "optimize": {
+    "default": [
+      "parity-judge",
+      "performance-analyst",
+      "implementer",
+      "parity-judge",
+      "performance-analyst"
+    ],
+    "windows": [
+      "parity-judge",
+      "performance-analyst",
+      "implementer",
+      "parity-judge",
+      "performance-analyst"
+    ]
+  },
+  "release": {
+    "default": [
+      "reviewer",
+      "docs-editor",
+      "release-checker"
+    ],
+    "windows": [
+      "reviewer",
+      "docs-editor",
+      "release-checker"
+    ]
+  },
+  "evaluate": {
+    "default": [
+      "planner",
+      "agent-evaluator"
+    ],
+    "windows": [
+      "planner",
+      "agent-evaluator"
+    ]
+  }
+}
