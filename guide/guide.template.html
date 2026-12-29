@@ -124,7 +124,9 @@ dialog::backdrop{background:rgba(8,32,34,.56)}.setup{padding:26px 28px 22px}.set
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const {pages,files,digest}=JSON.parse($('data').textContent);
+const {pages,files,digest,attachment}=JSON.parse($('data').textContent);
+// A sibling file: URL can navigate away instead of downloading. Keep one URL for this document.
+$('attachment').href=URL.createObjectURL(new Blob([attachment],{type:'text/markdown;charset=utf-8'}));
 const names={write:'Write',port:'Port',review:'Review',repair:'Repair',native:'Native',optimize:'Optimize',release:'Release',evaluate:'Evaluate'};
 const briefs={
 write:'Define the observable behavior and prove it through a caller.',

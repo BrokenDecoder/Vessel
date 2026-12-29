@@ -4,6 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {readFileSync, writeFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
+import {renderGuide} from './render.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const read=file=>readFileSync(join(root,file),'utf8');
@@ -60,17 +61,7 @@ for(const [workflow,expected] of Object.entries(plans)){
 }
 assert.equal(rows.size,0);
 assert.equal(Object.keys(data.pages).length,97);
-const template=read('guide/guide.template.html');
-function cspHash(tag){
-  const part=template.split('<'+tag+'>');
-  assert.equal(part.length,2);
-  const source=part[1].split('</'+tag+'>')[0].replace(/\r\n?/g,'\n');
-  return createHash('sha256').update(source).digest('base64');
-}
-const json=JSON.stringify(data).replaceAll('<','\\u003c');
-assert.equal(template.split('@VESSEL_DATA@').length,2);
-const html=template.replace('@CSS_SHA@',cspHash('style')).replace('@JS_SHA@',cspHash('script'))
-  .replace('@VESSEL_DATA@',()=>json);
+const html=renderGuide(data,read('Vessel.md'));
 if(process.argv.includes('--check'))assert.equal(sha(read('guide.html')),sha(html),'Regenerate guide.html');
 else writeFileSync(join(root,'guide.html'),html);
 process.stdout.write('Verified 97 stages against the Blood router, plan fixtures and measurements.\n');

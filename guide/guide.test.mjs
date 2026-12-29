@@ -79,7 +79,13 @@ async function testSetup(page,snap) {
   await choose('host','chat');
   await visible('pick',false);await visible('attachment',true);await visible('snippet',false);await visible('setupActions',false);
   await visible('fromClone',false);
-  assert.equal(await page.locator('#attachment').getAttribute('href'),'Vessel.md');
+  const stage=page.url();
+  const save=dialog.getByRole('link',{name:'Save Vessel.md'});
+  const [file]=await Promise.all([page.waitForEvent('download'),save.click()]);
+  assert.equal(file.suggestedFilename(),'Vessel.md');
+  assert.deepEqual(readFileSync(await file.path()),readFileSync(join(pack,'Vessel.md')));
+  assert.equal(page.url(),stage);
+  assert(await dialog.isVisible());
   assert.equal(await dialog.getByRole('link',{name:'Setup manual'}).getAttribute('href'),'CONNECT.md');
   await page.keyboard.press('Escape');
   assert(!(await dialog.isVisible()));
@@ -183,5 +189,5 @@ try {
   await page.goto(url+'#bad/route/99');
   await page.waitForFunction(()=>document.title.includes('Spec miner'));
   assert.deepEqual(errors,[]);
-  console.log('Passed 97 stage hashes and layouts, all setup choices, MCP JSON, attachment, keyboard, clipboard and fallback, and bad links with zero network requests.');
+  console.log('Passed 97 stage hashes and layouts, all setup choices, MCP JSON, exact Markdown download, keyboard, clipboard and fallback, and bad links with zero network requests.');
 } finally {await browser.close()}

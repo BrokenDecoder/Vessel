@@ -94,4 +94,6 @@ Run `node vessel-connect.cjs mcp-config` or `.\Vessel-Connect.exe mcp-config`. M
 
 The local server reads newline-delimited JSON-RPC on standard input. It accepts no filesystem path or command tool. The host decides whether to use it. Remove its client configuration separately when retiring the server.
 
-For an assistant with only a text box, run `node vessel-connect.cjs prompt port windows 4` and paste the output. Change the workflow, target or stage as needed. A plain attachment does not configure future sessions automatically.
+For an assistant with only a text box, run `node vessel-connect.cjs prompt port windows 4` and paste the output. Change the workflow, target or stage as needed.
+
+For the complete attachment, open [guide.html](guide.html) from disk, choose **Connect an agent** → **Chat or custom instructions** and click **Save Vessel.md**. Upload it to the conversation and ask the assistant to use Vessel for Blood. An attachment applies only where the client keeps it.

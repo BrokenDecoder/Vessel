@@ -44,7 +44,7 @@ To test two compiler pins together, append both absolute compiler paths to `test
 
 1. If routed Markdown changes, run `python -B -X utf8 tests/measure.py PATH_TO_COUNTER_DIRECTORY` with the reviewed Blood [BPE counter](https://github.com/superintelligenceco/bpe/tree/e23bd2b37fff7445ef4ac1d957269ff422bd5ae7) and `o200k_base.tiktoken`. Compare both input digests with [the recorded versions](research/budget.json). Check the full stage table before accepting measurement changes.
 2. Run `node guide/build.mjs` to assemble [guide.html](guide.html) from the Windows router, measured text and role lists. Run `node guide/build.mjs --check` to confirm reproducibility.
-3. Use **Node.js 26.13.0 x64 for Windows** for release builds. Run `node connect/build.mjs`, then `node connect/build.mjs --check`. The generated outputs are the portable skill, the script and [Vessel.md](Vessel.md).
+3. Use **Node.js 26.13.0 x64 for Windows** for release builds. Run `node connect/build.mjs`, then `node connect/build.mjs --check`. This generates the portable skill, the script and [Vessel.md](Vessel.md). It also refreshes the download inside the offline guide. Both builders use the [same renderer](guide/render.mjs).
 4. Build the standalone launcher from the same script with `node --build-sea=connect/windows.json`. The [official checksums](https://nodejs.org/dist/v26.13.0/SHASUMS256.txt) identify the runtime. Include its license when updating Node.
 5. Exercise the generated launcher and inspect the diff. Keep all model prompts, local credentials, caches, debug symbols and raw trial logs out of the contribution.
 

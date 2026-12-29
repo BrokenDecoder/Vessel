@@ -70,6 +70,8 @@ test('plan, prompt, text client and the self-contained resource agree',()=>{
   const all=resource.result.contents[0].text;
   assert.equal(all,launch(['prompt']));
   assert.equal(get('Vessel.md'),all,'Standalone Markdown must match the MCP resource byte for byte');
+  const embedded=get('guide.html').match(/<script id="data" type="application\/json">([\s\S]+?)<\/script>/);
+  assert.equal(JSON.parse(embedded[1]).attachment,all,'Offline download must match the MCP resource');
   assert.equal((all.match(/^# Workflow • /gm)||[]).length,8);
   assert.equal((all.match(/^# Role • /gm)||[]).length,17);
   assert(!all.includes('references/'));

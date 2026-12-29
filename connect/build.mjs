@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {brotliCompressSync} from 'node:zlib';
+import {renderGuide} from '../guide/render.mjs';
 
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const text=file=>readFileSync(join(root,file),'utf8');
@@ -96,7 +97,9 @@ const source=['#!/usr/bin/env node',"'use strict';",
   'const catalog = JSON.parse(payload);',
   ...['install','mcp','main'].map(file=>clean(text('connect/'+file+'.cjs'))),''].join('\n');
 put('vessel-connect.cjs',source);
-put('Vessel.md',execFileSync(process.execPath,[join(root,'vessel-connect.cjs'),'prompt'],{
+const markdown=execFileSync(process.execPath,[join(root,'vessel-connect.cjs'),'prompt'],{
   windowsHide:true,timeout:20000,encoding:'utf8'
-}));
+});
+put('Vessel.md',markdown);
+put('guide.html',renderGuide(guide,markdown));
 console.log((check?'Verified':'Built')+' connector • 97 positions • 17 roles • '+Buffer.byteLength(source)+' bytes • '+sha(source));
