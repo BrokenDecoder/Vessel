@@ -1,0 +1,58 @@
+name: Verify Vessel
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  connector:
+    name: Connector on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.13.0'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Check source integrity
+        run: python -B -X utf8 tests/release.py --source
+      - name: Check workflow definitions
+        run: python -B -X utf8 tests/guidance_test.py
+      - name: Test the script and read-only MCP interface
+        run: node --test --test-concurrency=1 tests/connect.test.cjs tests/stdio.test.cjs
+      - name: Verify the guide and catalog against the Windows router
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          node guide/build.mjs --check && node connect/build.mjs --check
+      - name: Rebuild and test the Windows app in disposable profiles
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          node --build-sea=connect/windows.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:VESSEL_TEST_EXE = (Get-Item .\Vessel-Connect.exe).FullName
+          node --test --test-concurrency=1 tests/connect.test.cjs tests/stdio.test.cjs
+      - name: Check Windows package, evidence and installation
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          foreach ($test in 'pack_test','evidence_test','trial_log_test','release') {
+            python -B -X utf8 "tests/$test.py"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
