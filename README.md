@@ -4,7 +4,8 @@
 
 Vessel helps your assistant write, port and review [Blood](https://github.com/anomalyco/blood) code. Describe the task and target platform in plain language. Your assistant can then load the matching rules automatically.
 
-**[Download for Windows x64](https://github.com/BrokenDecoder/Vessel/raw/refs/heads/windows-x64/Vessel-Windows-x64.zip)** · [SHA-256](https://raw.githubusercontent.com/BrokenDecoder/Vessel/windows-x64/Vessel-Windows-x64.zip.sha256) · [Setup](CONNECT.md) · [Walkthrough](PROCESS.md) · [Verification](VERIFICATION.md)
+**[Windows x64 ZIP](https://github.com/BrokenDecoder/Vessel/raw/refs/heads/windows-x64/Vessel-Windows-x64.zip)** · **[Source ZIP (Node.js)](https://github.com/BrokenDecoder/Vessel/archive/refs/heads/main.zip)**<br>
+[Setup](CONNECT.md) · [Walkthrough](PROCESS.md) · [Verification](VERIFICATION.md)
 
 > [!TIP]
 > **Try it without installing.** Open [Vessel.md](Vessel.md), choose **Download raw file**, then attach the file to a chat and ask the assistant to use Vessel for Blood.
@@ -19,9 +20,12 @@ Vessel adds a short rule and a local skill to each detected profile. It supports
 <details>
 <summary><strong>Use Node.js on Windows, Linux or macOS</strong></summary>
 
-Use Node.js 22 or later. If you need a checkout, run `git clone https://github.com/BrokenDecoder/Vessel.git` followed by `cd Vessel`. Run the following commands from the Vessel folder.
+Use **Node.js 22 or later**. You can skip npm and the Blood compiler. Only the Windows x64 ZIP includes the standalone launcher.
 
-Preview with `node vessel-connect.cjs connect --dry-run` or connect the detected profiles directly. Setup requires no npm packages or Blood compiler.
+- **Without Git** — Extract the [source ZIP](https://github.com/BrokenDecoder/Vessel/archive/refs/heads/main.zip) and open a terminal in `Vessel-main`.
+- **With Git** — Run `git clone --depth 1 https://github.com/BrokenDecoder/Vessel.git`, then `cd Vessel`. This skips the Windows archive branch.
+
+Run `node vessel-connect.cjs connect --dry-run` to preview changes. To connect all detected profiles, run this command from the same folder.
 
 ```sh
 node vessel-connect.cjs

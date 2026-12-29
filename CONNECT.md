@@ -13,7 +13,16 @@
 
 The [Windows x64 download](https://github.com/BrokenDecoder/Vessel/raw/refs/heads/windows-x64/Vessel-Windows-x64.zip) includes the standalone launcher. Compare the output of `Get-FileHash .\Vessel-Windows-x64.zip -Algorithm SHA256` with the [published checksum](https://raw.githubusercontent.com/BrokenDecoder/Vessel/windows-x64/Vessel-Windows-x64.zip.sha256) before extracting it. The launcher is unsigned. A matching hash checks the bytes and does not establish publisher identity.
 
-**Using a clone** — From the repository root, run `node vessel-connect.cjs` with Node.js 22 or later. No package installation or compiler is required. The Windows guide has a **Use Node.js** checkbox for this case. From another directory give Node the full path to the script. On Linux and macOS the guide selects Node automatically.
+### Using Node.js on Windows, Linux or macOS
+
+Use **Node.js 22 or later**. You can run the connector directly without installing packages or a compiler.
+
+- **Source ZIP** — [Download the main branch](https://github.com/BrokenDecoder/Vessel/archive/refs/heads/main.zip), extract it and open a terminal in `Vessel-main`.
+- **Git** — Run `git clone --depth 1 https://github.com/BrokenDecoder/Vessel.git`, then `cd Vessel`. This skips the Windows archive branch.
+
+Preview with `node vessel-connect.cjs connect --dry-run`. Run `node vessel-connect.cjs` to connect all detected profiles. From another directory, give Node the full path to the script.
+
+If you open `guide.html` from either source folder on Windows, select **Use Node.js** under **Connect an agent**. Linux and macOS select Node automatically.
 
 ## Personal setup
 
