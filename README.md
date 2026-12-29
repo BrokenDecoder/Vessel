@@ -1,60 +1,125 @@
-# Vessel
+![Vessel](guide/vessel.svg)
 
-**Teach a coding assistant to write, port and review [Blood](https://github.com/anomalyco/blood) projects.** Vessel installs a short rule and a local skill. Ask a normal question in a fresh chat and the assistant can load the workflow for that job, including Windows-specific guidance when needed.
+# Blood workflows for coding agents
 
-[Download for Windows x64](https://github.com/BrokenDecoder/Vessel/raw/refs/heads/windows-x64/Vessel-Windows-x64.zip) · [SHA-256](https://raw.githubusercontent.com/BrokenDecoder/Vessel/windows-x64/Vessel-Windows-x64.zip.sha256) · [Setup and removal](CONNECT.md) · [Workflow walkthrough](PROCESS.md) · [MIT license](LICENSE)
+Vessel helps your assistant write, port and review [Blood](https://github.com/anomalyco/blood) code. Describe the task and target platform in plain language. Your assistant can then load the matching rules automatically.
+
+**[Download for Windows x64](https://github.com/BrokenDecoder/Vessel/raw/refs/heads/windows-x64/Vessel-Windows-x64.zip)** · [SHA-256](https://raw.githubusercontent.com/BrokenDecoder/Vessel/windows-x64/Vessel-Windows-x64.zip.sha256) · [Setup](CONNECT.md) · [Walkthrough](PROCESS.md) · [Verification](VERIFICATION.md)
+
+> [!TIP]
+> **Try it without installing.** Open [Vessel.md](Vessel.md), choose **Download raw file**, then attach the file to a chat and ask the assistant to use Vessel for Blood.
 
 ## Connect once
 
-1. Extract the Windows ZIP and double-click **Vessel-Connect.exe**. The unsigned launcher includes its runtime. It detects Codex, Claude Code, OpenCode, Gemini CLI, GitHub Copilot CLI and Google Antigravity.
-2. Start a fresh session in a project. Keep your existing model, permissions and project instructions.
-3. Try a task with a concrete result.
+Vessel adds a short rule and a local skill to each detected profile. It supports **Codex**, **Claude Code**, **OpenCode**, **Gemini CLI**, **GitHub Copilot CLI** and **Google Antigravity**.
 
-> Port the Git change summary to Blood for Windows. Preserve the byte stream and exit codes. Show the cases that would catch a broken rename or an overflow.
+1. **Check the Windows download.** Compare the ZIP’s SHA-256 with the [published checksum](https://raw.githubusercontent.com/BrokenDecoder/Vessel/windows-x64/Vessel-Windows-x64.zip.sha256) before extracting it. The launcher is unsigned and includes its own runtime.
+2. **Connect your assistants.** Double-click **Vessel-Connect.exe** in the extracted folder. To preview changes first, run `.\Vessel-Connect.exe connect --dry-run` there in PowerShell.
 
-Vessel puts a rule in each selected assistant’s instructions. The rule applies to Blood and explicit Vessel requests. The skill supplies the relevant references as the assistant works. Its [17 roles](ROSTER.md) run in sequence in one conversation. Vessel never starts another agent, signs in to a service or calls a model. Host settings, context limits and project overrides can affect whether an assistant follows the rule.
+<details>
+<summary><strong>Use Node.js on Windows, Linux or macOS</strong></summary>
 
-### Choose another setup
+Use Node.js 22 or later. If you need a checkout, run `git clone https://github.com/BrokenDecoder/Vessel.git` followed by `cd Vessel`. Run the following commands from the Vessel folder.
 
-| Where you work | How to connect |
-| --- | --- |
-| A single project | Drop its folder onto the Windows launcher to add all project rules. For a smaller change, choose one client in the [setup manual](CONNECT.md). |
-| A Git clone on Windows, Linux or macOS | Use Node.js 22 or newer. Run `node vessel-connect.cjs` in the clone. No npm install is needed. |
-| Cursor, Cline, Roo Code, Windsurf, Kiro or another AGENTS.md reader | Use project setup. The clients share one skill directory. |
-| A local MCP client | Run `node vessel-connect.cjs mcp-config` and merge the printed server entry. It provides two read-only tools. |
-| A chat that accepts attachments | Attach [Vessel.md](Vessel.md) and ask the chat to use it for Blood. The file works without access to your disk. |
-| An offline or read-only session | Open [guide.html](guide.html) **from disk**. Choose a stage and copy only its guidance. GitHub displays the source of the HTML file. |
-
-From a clone, preview, apply, check or remove the same selection. Replace `node vessel-connect.cjs` with `.\Vessel-Connect.exe` in the Windows package.
+Preview with `node vessel-connect.cjs connect --dry-run` or connect the detected profiles directly. Setup requires no npm packages or Blood compiler.
 
 ```sh
-node vessel-connect.cjs connect --dry-run --agents codex,claude
-node vessel-connect.cjs connect --agents codex,claude
-node vessel-connect.cjs status --agents codex,claude
-node vessel-connect.cjs disconnect --agents codex,claude
+node vessel-connect.cjs
 ```
 
-## See the work
+To connect only specific assistants, use the [client IDs](CONNECT.md). For example, `node vessel-connect.cjs connect --agents codex,claude` selects Codex and Claude Code.
 
-![Vessel’s offline guide showing the first step of a Windows port, its inputs, decision and handoff](guide/preview.png)
+</details>
 
-The [worked Git port](examples/numstat/README.md) reads `git diff --numstat -z` and reports file, binary, insertion and deletion counts. Compare the [Blood implementation](examples/numstat/main.blood) with a [separate reference](examples/numstat/reference.py). Two compilers formatted the same overflow differently. The [six-stage record](examples/windows-port.json) shows how the port ended up with a stable error contract.
+<details>
+<summary><strong>Set up a project for Cursor, Cline, Roo Code, Windsurf or Kiro</strong></summary>
 
-| What you need | Workflow | Evidence to expect |
-| --- | --- | --- |
-| Add behavior | [Write](commands/write.md) | A test that reaches the change and a caller check |
-| Translate an existing tool | [Port](commands/port.md) | A [behavior contract](examples/port-plan.md), paired fixtures and mismatches |
-| Inspect a diff | [Review](commands/review.md) | Reproducible findings by severity and location |
-| Restore a build | [Repair](commands/repair.md) | The original failing command rerun with the intended toolchain |
-| Cross a native boundary | [Native](commands/native.md) | ABI, lifetime and failure checks |
-| Improve performance | [Optimize](commands/optimize.md) | Matched inputs, correctness and before/after samples |
-| Verify a local package | [Release](commands/release.md) | Clean-folder launch results and hashes |
-| Evaluate a workflow | [Evaluate](commands/evaluate.md) | [Independent cases](examples/cases/tasks.json) and limitations |
+Drop the project folder onto **Vessel-Connect.exe** to add all supported project rules. The clients share one skill in `.agents/skills/vessel/`. Review the changes before committing them.
 
-## What has been checked
+For one client, run `node vessel-connect.cjs connect --project "../my project" --agents cursor` from a Vessel checkout with Node.js 22 or later. Replace the sample path with your project folder.
 
-- The [Blood router](main.blood) covers 24 workflow and target combinations and 97 stage selections. The [offline guide](guide.html) and connector are generated from that catalog.
-- On Windows x64, Blood 0.0.25 and 0.0.22 each passed 1,000 router requests and 1,431 history checks. The final solo trial passed 7,168 requests in 3,610 seconds. [Verification](VERIFICATION.md) includes the earlier timeouts, retries and test scope.
-- [Port research](research/PORTS.md) documents the Necronomicon survey. [Context measurements](research/IMPROVEMENTS.md) explain what selective loading saves and what it cannot measure.
+The [setup guide](CONNECT.md) lists all 12 project selections, including generic `AGENTS.md` support, and explains which clients share files.
 
-See [how Vessel works](PROCESS.md) for the router protocol, [CONTRIBUTING.md](CONTRIBUTING.md) to rebuild or extend it and [third-party notices](NOTICE.md) for the bundled runtimes and licenses.
+</details>
+
+<details>
+<summary><strong>Use a read-only MCP server or the offline guide</strong></summary>
+
+**MCP** — Run `node vessel-connect.cjs mcp-config` from a checkout. Add the `vessel` entry to your [MCP client](CONNECT.md) and restart it. The client decides when to request a plan or stage. Neither tool can run commands.
+
+**Offline** — Open `guide.html` **from disk** after extracting or cloning Vessel. Pick a workflow, platform and stage, then choose **Copy stage guidance**. The [guide manual](guide/README.md) also explains how to save the full attachment.
+
+</details>
+
+## Check your first session
+
+Start a fresh chat in your project and ask for a plan.
+
+> Which instructions did you load for Blood? List the stages for a Windows port in order and tell me what evidence to collect first. Don’t edit anything.
+
+Look for **six stages**. The first pins the source revision, checks the license and records sample inputs, outputs and exit codes. The fourth covers Windows.
+
+Your assistant works through the stages in one conversation. Vessel never launches another agent, calls a model or changes permissions. Each client controls which instructions it loads.
+
+<details>
+<summary><strong>Check the installation, troubleshoot loading or disconnect</strong></summary>
+
+Check the files on disk from a checkout. In the Windows package, replace `node vessel-connect.cjs` with `.\Vessel-Connect.exe`.
+
+```sh
+node vessel-connect.cjs status
+```
+
+If detection missed your assistant, select it by [client ID](CONNECT.md). A ready status confirms the files on disk. If the rule is missing in chat, check the active profile, workspace trust, context limits and project overrides. Ask it to open the installed skill if needed. Codex calls it `blood-vessel`.
+
+To remove Vessel from Codex only, run `node vessel-connect.cjs disconnect --agents codex`. See [setup and removal](CONNECT.md) for other clients, project installations and MCP settings.
+
+</details>
+
+## A Windows port in practice
+
+The [worked example](examples/numstat/README.md) ports a Python filter for `git diff --numstat -z` to Blood. A rename has two filenames but counts as one change. With one rename, one text edit and one binary file, the [Blood program](examples/numstat/main.blood) returns this summary.
+
+```
+{
+  "files": 3,
+  "binaries": 1,
+  "added": 7,
+  "deleted": 2
+}
+```
+
+The first comparison found that two Blood versions printed different errors for the same overflowing number. Both builds now exit with code `2`, write the same error to stderr and leave stdout empty. Tests against the [Python reference](examples/numstat/reference.py) caught all five planted defects on both [0.0.22](examples/numstat/mutations-022.json) and [0.0.25](examples/numstat/mutations-025.json).
+
+[Run the example](examples/numstat/README.md) · [Read the six-stage record](examples/windows-port.json) · [Start a port plan](examples/port-plan.md)
+
+## Choose a workflow
+
+Open `guide.html` from the extracted folder to explore [17 roles](ROSTER.md) across eight workflows. Select a stage to see its instructions and the evidence you’ll need. Review and evaluation are read-only.
+
+![Vessel’s offline guide showing the six stages of a Windows port and the inputs, procedure and decision for stage one](guide/preview.png)
+
+| Workflow | What to ask for |
+| :--- | :--- |
+| [Write](commands/write.md) | Add a feature and test it through a caller. |
+| [Port](commands/port.md) | Compare the original and the translation on identical inputs. |
+| [Review](commands/review.md) | Rank reproducible findings by severity and location. |
+| [Repair](commands/repair.md) | Reproduce a failure and rerun the original command after the fix. |
+| [Native](commands/native.md) | Check calling conventions, lifetimes and failure paths. |
+| [Optimize](commands/optimize.md) | Measure the same workload before and after a change. |
+| [Release](commands/release.md) | Verify package hashes and launch from a clean folder. |
+| [Evaluate](commands/evaluate.md) | Score a workflow against [independent cases](examples/cases/tasks.json). |
+
+From a checkout, run `node vessel-connect.cjs prompt port windows 4` to print the Windows porter’s instructions for stage four without connecting an assistant.
+
+## Verification
+
+[![Verify Vessel on Windows, Linux and macOS](https://github.com/BrokenDecoder/Vessel/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/BrokenDecoder/Vessel/actions/workflows/verify.yml)
+
+- **Connector** — GitHub Actions tests the script and read-only MCP interface on Windows, Ubuntu and macOS. Windows also builds and tests the standalone launcher.
+- **Blood router** — Native tests ran on Windows x64 with Blood 0.0.22 and 0.0.25. Each passed 1,000 requests and 1,431 workflow history checks. The [verification log](VERIFICATION.md) covers the hour-long trial, retries and limitations.
+- **Context size** — Across [97 stage selections](research/stages.csv), one stage used 1,382–2,091 tokens of guidance versus 7,204 for the full set. The [measurement](research/IMPROVEMENTS.md) covers guidance alone and cannot predict cost or model quality.
+
+[Contribute](CONTRIBUTING.md) · [Blood router source](main.blood) · [Port research](research/PORTS.md) · [Third-party notices](NOTICE.md)
+
+[MIT license](LICENSE) © 2026 BrokenDecoder and contributors

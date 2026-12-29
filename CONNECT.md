@@ -19,10 +19,27 @@ The [Windows x64 download](https://github.com/BrokenDecoder/Vessel/raw/refs/head
 
 Use these PowerShell examples from the extracted Vessel directory. Omit `--agents` for automatic detection. A comma-separated list narrows the changes. For a shell-independent equivalent, use `node vessel-connect.cjs` in place of `.\Vessel-Connect.exe`.
 
+**Preview** changes for Claude Code and Codex.
+
 ```powershell
-.\Vessel-Connect.exe connect --dry-run
+.\Vessel-Connect.exe connect --dry-run --agents claude,codex
+```
+
+**Connect** Claude Code and Codex only.
+
+```powershell
 .\Vessel-Connect.exe connect --agents claude,codex
+```
+
+**Check** both installations.
+
+```powershell
 .\Vessel-Connect.exe status --agents claude,codex
+```
+
+**Remove** Vessel from those two profiles when you no longer need it.
+
+```powershell
 .\Vessel-Connect.exe disconnect --agents claude,codex
 ```
 
@@ -43,10 +60,27 @@ Vessel respects `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, `XDG_CONFIG_HOME` for OpenCod
 
 From the Vessel folder, pass the path to an existing project. From the project root, use the full path to Vessel and `--project .`.
 
+**Preview** the project rules for Cursor and Claude Code.
+
 ```sh
 node vessel-connect.cjs connect --project "../my project" --agents cursor,claude --dry-run
+```
+
+**Connect** both clients to the project.
+
+```sh
 node vessel-connect.cjs connect --project "../my project" --agents cursor,claude
+```
+
+**Check** the project installation.
+
+```sh
 node vessel-connect.cjs status --project "../my project"
+```
+
+**Remove** the Cursor setup while keeping Claude Code connected.
+
+```sh
 node vessel-connect.cjs disconnect --project "../my project" --agents cursor
 ```
 
