@@ -104,6 +104,43 @@ test('BOM, CRLF, no final newline, a large managed file and empty existing files
   assert.equal(cli(['status',...opts])[0].state,'ready');
   cli(['disconnect',...opts]);assert.deepEqual(snapshot(dir),original);
 });
+test('a project checkout with LF or CRLF remains ready, byte-stable and removable',()=>{
+  for(const nl of ['\n','\r\n']){
+    const dir=temp(),opts=['--project',dir];
+    const checkout=text=>text.replace(/\r\n/g,'\n').replace(/\n/g,nl);
+    const original={'AGENTS.md':'# Project rules\nKeep this line\n','CLAUDE.md':'# Context\nNo final newline'};
+    for(const [name,body] of Object.entries(original))put(path.join(dir,name),body);
+    cli(opts);
+    for(const name of files(dir)){
+      const f=path.join(dir,name);
+      put(f,checkout(read(f)));
+    }
+    const checkedOut=snapshot(dir);
+    const [status]=cli(['status',...opts]);
+    assert.equal(status.state,'ready');
+    assert.deepEqual(status.changes,[]);
+    assert.deepEqual(cli(opts)[0].changes,[]);
+    assert.deepEqual(snapshot(dir),checkedOut);
+    cli(['disconnect',...opts]);
+    assert.deepEqual(files(dir),Object.keys(original));
+    for(const [name,body] of Object.entries(original))assert.equal(read(path.join(dir,name)),checkout(body));
+  }
+});
+test('a converted project still protects edited files and personal profiles keep byte checks',()=>{
+  const project=temp(),home=temp(),partial=temp();
+  for(const [dir,args,skill,edit] of [
+    [project,['--project',project],'.agents/skills/vessel',s=>s.replace('Blood','My project')],
+    [partial,['--project',partial],'.agents/skills/vessel',s=>s.replace('\r\n','\n')],
+    [home,['--home',home,'--agents','claude'],'.claude/skills/vessel',s=>s]
+  ]){
+    cli(args);
+    const file=path.join(dir,skill,'SKILL.md');
+    put(file,edit(read(file).replace(/\r?\n/g,'\r\n')));
+    const before=snapshot(dir);
+    for(const op of ['status','connect','disconnect'])assert.match(cli([op,...args],1),/edited file preserved/);
+    assert.deepEqual(snapshot(dir),before);
+  }
+});
 test('manual edits outside the managed block survive uninstall',()=>{
   const dir=temp(),opts=['--project',dir,'--agents','agents'];
   const f=path.join(dir,'AGENTS.md');put(f,'unrelated');

@@ -64,6 +64,12 @@ A new project defaults to all supported formats. Reconnecting an existing projec
 
 Several clients read the same files. Selecting one controls which files Vessel writes. Any other client that reads those files may also see the rule. OpenCode can prefer a new `AGENTS.md` over a previous `CLAUDE.md` fallback. Review the preview and preserve any common guidance.
 
+## Share a setup through Git
+
+After connecting a project, review the diff and include the selected instruction files **and** the complete `.agents/skills/vessel/` directory in the same commit. Include `vessel.install.json` so teammates can check, update or remove the setup. Personal profiles stay outside the repository.
+
+A teammate can open a fresh session in the clone without running the installer. To check a clone from its root, run the connector with `status --project .`. Git can convert whole files between LF and CRLF during checkout. The connector accepts that conversion for generated project files and leaves those files untouched. If a check reports an edit, review the diff before updating.
+
 ## Check the connection
 
 Start a fresh chat and ask **“For a Blood port to Windows, show the ordered roles and identify the first evidence I should collect. Do not edit anything.”** A useful answer starts by pinning the source, checking license terms and collecting input/output pairs. A full Windows port has six stages and includes a Windows porter. Ask which instructions and skill the client loaded if you need to verify discovery.

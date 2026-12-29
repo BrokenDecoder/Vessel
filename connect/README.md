@@ -20,6 +20,8 @@ For shared instruction files the installer marks its own block and records the o
 
 The installer prepares all hosts before the first write. It rejects conflicting content, linked destination files, linked instruction parents and unexpected installation records. It stages each new file beside its destination and checks it after writing. On failure it attempts to restore changes in reverse order. This cannot guarantee recovery across a power loss or a concurrent writer. Use a trusted local folder, review the preview and avoid simultaneous configuration edits.
 
+For generated files in a shared project, the installer checks the recorded digest against the exact bytes first. If they differ, it also tries a uniform LF to CRLF conversion or its reverse. Reconnecting preserves the checked-out bytes. Mixed endings, changes to the text and personal skill files still require an exact match with the recorded version.
+
 ## Development
 
 Run the [filesystem tests](../tests/connect.test.cjs) and [protocol tests](../tests/stdio.test.cjs) against the script and Windows executable. The script-only test injects a write failure. The executable-only test exercises drag-and-drop and the embedded license. The generated files under [vessel](vessel/SKILL.md) follow the Agent Skills layout. Edit their source material and rebuild.

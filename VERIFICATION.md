@@ -12,7 +12,7 @@ Local checks ran on Windows x64. The included development binaries use Blood 0.0
 | Pack and examples | Ten pack checks, four guidance checks and four evidence checks passed. The schema accepted nine example records and rejected four malformed records. | [Pack output](tests/pack-results.txt), [evidence tests](tests/evidence_test.py), [schema check](tests/schema_test.py) |
 | Git change parser | Each build matched 8 Git cases plus 605 valid and 395 rejected byte streams. All five intentional defects were caught on each compiler. | [Worked comparison](examples/numstat/README.md) |
 | Offline guide | Chromium, Firefox and WebKit each matched all 97 hashes with zero network requests. Checked five stage widths, seven setup widths, keyboard actions, clipboard fallback, script and executable commands, MCP JSON and attachment links. | [Browser checks](guide/README.md), [stage digests](research/stages.csv) |
-| Connector | 21 distinct cases across two runs. Each run passed 20 applicable checks. Write failure simulation is script-only and drag-and-drop is executable-only. | [Installation](tests/connect.test.cjs), [stdio](tests/stdio.test.cjs) |
+| Connector | 23 distinct cases. The script and Windows launcher each passed 22 applicable checks. Write failure simulation is script-only and drag-and-drop is executable-only. | [Installation](tests/connect.test.cjs), [stdio](tests/stdio.test.cjs) |
 | Clean release | A temporary extraction ran the router, two histories and Git parser. The launcher ran alone with no Node or Blood on PATH. Preview, connect, repeat, status, prompt, license and removal checks passed. A deliberately missing role was detected. | [Release check](tests/release.py) |
 
 ## Regression coverage
@@ -21,7 +21,9 @@ A review found that the earlier 1,000-request generator used a fixed divisor of 
 
 ## Connector scope
 
-The script passed all 20 applicable connector and MCP cases on both Windows Node 22.24.0 and 26.13.0. See the [continuous integration runs](https://github.com/BrokenDecoder/Vessel/actions) for results by commit and operating system.
+The script passed all 22 applicable connector and MCP cases on both Windows Node 22.24.0 and 26.13.0. See the [continuous integration runs](https://github.com/BrokenDecoder/Vessel/actions) for results by commit and operating system.
+
+The original connector rejected generated project files after Git converted line endings on checkout. The updated script and Windows launcher read existing installations in fresh clones with `core.autocrlf` set to `true`, `input` and `false`. Both reported ready. A repeat connection left the working tree clean in all three clones. Removal restored the two original instruction files, including one with no trailing newline. The [regression tests](tests/connect.test.cjs) also check changed text, a partial line-ending conversion and stricter checks on personal profiles.
 
 The Windows launcher uses the official Node 26.13.0 x64 runtime. A second build from the same script in another folder returned the same SHA-256. The release harness checks the bundled runtime license and the Markdown prompt byte for byte. The script and launcher use identical inputs for 24 full workflow selections and 97 individual stage selections.
 

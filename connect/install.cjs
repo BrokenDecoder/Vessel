@@ -159,6 +159,15 @@ function units(opts) {
   ok(wanted.length,'No supported CLI detected. Select --agents '+builtins.join(',')+' or use --project DIR.');
   return wanted.map(id=>userUnit(id,home,opts.home));
 }
+// Git can check a shared project out with either line ending. Only accept
+// whole-file conversion. Keep existing receipts and never rewrite a clean checkout.
+function otherLineEnding(file) {
+  const s=utf8(file);
+  if(!s.includes('\n')||/\r(?!\n)/.test(s))return null;
+  if(!s.includes('\r'))return Buffer.from(s.replace(/\n/g,'\r\n'));
+  if(!s.replace(/\r\n/g,'').includes('\n'))return Buffer.from(s.replace(/\r\n/g,'\n'));
+  return null;
+}
 function makePlan(unit,action) {
   const {root,id,prefix,location,rules}=unit;
   const receipt=inspect(root,receiptName(unit));
@@ -183,18 +192,22 @@ function makePlan(unit,action) {
   }
   ok((previous?.docs||[]).every(d=>allowed.has(d)),bad);
   const hashes={},changes=[],tracked=new Set(),notes=[];
-  function queue(file,next) {
+  function queue(file,next,generated=false) {
     const bytes=fmt(next);
-    if(!same(file.bytes,bytes))changes.push({...file,next:bytes});
+    if(same(file.bytes,bytes))return;
+    if(generated&&id==='project'&&bytes!==null&&file.bytes!==null&&same(bytes,otherLineEnding(file)))return;
+    changes.push({...file,next:bytes});
   }
   function exclusive(name,value) {
     tracked.add(name);
     const current=inspect(root,name),old=previous?.hashes?.[name];
     if(current.bytes!==null) {
-      ok(old&&old===hash(current.bytes),'Existing or edited file preserved: '+current.file);
+      const exact=old===hash(current.bytes);
+      const converted=!exact&&id==='project'&&old?otherLineEnding(current):null;
+      ok(exact||(converted&&old===hash(converted)),'Existing or edited file preserved: '+current.file);
     }
     if(value!==null)hashes[name]=hash(value);
-    queue(current,value);
+    queue(current,value,true);
   }
   if(absent&&remove)return {id,root,clients:[],docs:[],changes,notes,absent};
   const skillName=path.basename(prefix);
@@ -223,7 +236,7 @@ function makePlan(unit,action) {
     exclusive(prefix+'/'+name,clients.length?text:null);
   }
   for(const file of Object.keys(previous?.hashes||{}))ok(tracked.has(file),bad);
-  queue(receipt,clients.length?JSON.stringify({format:1,host:id,clients,docs,hashes},null,2)+'\n':null);
+  queue(receipt,clients.length?JSON.stringify({format:1,host:id,clients,docs,hashes},null,2)+'\n':null,true);
   return {id,root,prefix,clients,docs,changes,notes,absent};
 }
 // Writes use a sibling temporary file. A second read prevents overwriting changed instructions.
